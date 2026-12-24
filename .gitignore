@@ -1,0 +1,9 @@
+# secrets: never commit keys
+.env
+.env.*
+.dev.vars
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+node_modules/

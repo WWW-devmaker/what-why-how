@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>What · Why · How — xAI Finance Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0a0c;--sf:#13131a;--sf2:#1a1a24;--sf3:#22222e;
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
+  --tx:#f0ede8;--mu:#7a7a8a;--dm:#44444f;
+  --what:#e8c170;--why:#9b8cff;--how:#5dcea8;--crit:#e07070;
+  --wb:rgba(232,193,112,0.28);--yb:rgba(155,140,255,0.28);
+  --hb:rgba(93,206,168,0.28);--cb:rgba(224,112,112,0.28);
+  --wbg:rgba(232,193,112,0.09);--ybg:rgba(155,140,255,0.09);
+  --hbg:rgba(93,206,168,0.09);--cbg:rgba(224,112,112,0.09);
+  --ok:#5dcea8;--ng:#e06b6b;--r:10px;--rl:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(155,140,255,.055) 0%,transparent 68%);pointer-events:none;z-index:0}
+
+/* SIDEBAR */
+.sidebar{width:220px;flex-shrink:0;background:var(--sf);border-right:.5px solid var(--bd);padding:20px 0;display:flex;flex-direction:column;gap:1px;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:10}
+.sb-logo{padding:0 16px 18px;border-bottom:.5px solid var(--bd);margin-bottom:8px}
+.sb-logo .wm{font-family:'Instrument Serif',serif;font-size:16px;color:var(--tx)}
+.sb-logo .wm em{font-style:italic;color:var(--why)}
+.sb-logo small{display:block;font-size:10px;color:var(--mu);font-weight:300;margin-top:2px}
+.daybtn{display:flex;align-items:flex-start;gap:9px;padding:9px 16px;cursor:pointer;border:none;background:none;text-align:left;border-left:2px solid transparent;transition:background .15s,border-color .15s;width:100%}
+.daybtn:hover{background:var(--sf2)}.daybtn.active{background:var(--sf2);border-left-color:var(--why)}
+.dn{font-size:10px;font-weight:600;color:var(--mu);letter-spacing:.06em;padding-top:1px;flex-shrink:0;width:24px}
+.di{}
+.dname{font-size:12px;color:var(--tx);font-weight:500;line-height:1.3}
+.dmods{font-size:10px;color:var(--mu);font-weight:300;margin-top:1px}
+.dpbar{height:2px;background:var(--sf3);border-radius:2px;margin-top:4px;overflow:hidden}
+.dpfill{height:100%;background:var(--why);border-radius:2px}
+.sb-section{padding:0 16px;margin-top:14px}
+.sb-sec-label{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);margin-bottom:6px}
+.sb-input{width:100%;background:var(--sf2);border:.5px solid var(--bd);border-radius:var(--r);padding:6px 9px;font-size:11px;font-family:'DM Sans',sans-serif;color:var(--tx);outline:none;transition:border-color .2s}
+.sb-input:focus{border-color:var(--yb)}.sb-input::placeholder{color:var(--dm)}
+.sb-link{display:block;font-size:11px;color:var(--mu);padding:3px 0;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;text-align:left;width:100%;transition:color .15s}
+.sb-link:hover{color:var(--tx)}
+
+/* MAIN */
+.main-col{flex:1;min-width:0;padding:32px 36px 80px;max-width:700px;position:relative;z-index:1}
+.screen{display:none}.screen.active{display:block;animation:fu .3s ease}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* DAY HOME */
+.dh{margin-bottom:24px}
+.dh h1{font-family:'Instrument Serif',serif;font-size:clamp(24px,4vw,36px);line-height:1.15;letter-spacing:-.02em;color:var(--tx);margin-bottom:5px}
+.dh h1 em{font-style:italic;color:var(--why)}
+.dh p{font-size:13px;color:var(--mu);line-height:1.7;font-weight:300;max-width:500px}
+.mtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.mtag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--ybg);color:var(--why);border:.5px solid var(--yb)}
+.mtag.crit{background:var(--cbg);color:var(--crit);border-color:var(--cb)}
+
+/* MODE GRID */
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:24px}
+.mc{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--rl);padding:16px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;text-align:left}
+.mc:hover{border-color:var(--bd2);background:var(--sf2);transform:translateY(-2px)}
+.mc.disabled{opacity:.4;cursor:default;pointer-events:none}
+.mc-ic{font-size:20px;margin-bottom:7px;display:block}
+.mc-nm{font-size:13px;font-weight:500;color:var(--tx);margin-bottom:2px}
+.mc-ds{font-size:11px;color:var(--mu);font-weight:300;line-height:1.5}
+.mc-ct{font-size:10px;color:var(--dm);margin-top:5px}
+
+/* GAME */
+.gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.gpill{font-family:'Instrument Serif',serif;font-style:italic;font-size:13px;color:var(--why)}
+.gr{display:flex;align-items:center;gap:10px}
+.gscore{font-size:12px;color:var(--mu)}.gscore span{color:var(--tx);font-weight:500}
+.sbadge{font-size:11px;font-weight:500;background:rgba(232,193,112,.12);color:var(--what);border:.5px solid rgba(232,193,112,.25);border-radius:20px;padding:2px 8px;display:none}
+.sbadge.show{display:block}
+.pbar{height:2px;background:var(--sf2);border-radius:2px;margin-bottom:22px;overflow:hidden}
+.pfill{height:100%;background:var(--why);border-radius:2px;transition:width .5s ease}
+
+/* ANCHOR */
+.anchor-box{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--rl);padding:16px 18px;margin-bottom:14px;display:none;gap:12px;align-items:flex-start}
+.anchor-box.show{display:flex}
+.anch-icon{font-size:26px;flex-shrink:0;line-height:1}
+.anch-text{font-size:12px;color:var(--mu);font-weight:300;line-height:1.7}
+
+/* CARD */
+.card{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--rl);padding:22px;margin-bottom:14px;position:relative;overflow:hidden;transition:border-color .3s}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .3s}
+.card.fok{border-color:rgba(93,206,168,.4)}.card.fok::before{background:var(--ok)}
+.card.fng{border-color:rgba(224,107,107,.4)}.card.fng::before{background:var(--ng)}
+.cmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cctr{font-size:10px;color:var(--dm)}
+.dchip{font-size:9px;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:20px}
+.de{background:rgba(93,206,168,.1);color:var(--how)}.dm{background:rgba(232,193,112,.1);color:var(--what)}
+.dh2{background:rgba(224,107,107,.1);color:#e06b6b}.dr{background:rgba(155,140,255,.12);color:var(--why)}
+.clabel{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:9px}
+.lw{color:var(--what)}.ly{color:var(--why)}.lh{color:var(--how)}.lc{color:var(--crit)}
+.stmt{font-family:'Instrument Serif',serif;font-size:clamp(16px,2.5vw,20px);line-height:1.55;color:var(--tx)}
+
+/* GAP */
+.gb{display:inline-block;min-width:90px;height:22px;border-bottom:2px solid var(--how);vertical-align:bottom;margin:0 3px;text-align:center;font-size:14px;font-family:'DM Mono',monospace;font-weight:500;line-height:22px;transition:border-color .3s}
+.gb.gok{border-color:var(--ok);color:var(--ok)}.gb.gng{border-color:var(--ng);color:var(--ng)}.gb.grv{border-color:var(--ok);color:var(--ok)}
+.gopts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.gopt{background:var(--sf2);border:.5px solid var(--bd);border-radius:7px;padding:7px 12px;font-size:12px;font-family:'DM Mono',monospace;color:var(--mu);cursor:pointer;transition:all .15s}
+.gopt:hover{border-color:var(--hb);background:var(--hbg);color:var(--how)}.gopt:active{transform:scale(.96)}.gopt:disabled{cursor:default;opacity:.5}
+.gopt.gok{background:rgba(93,206,168,.1);border-color:var(--hb);color:var(--ok)}
+.gopt.gng{background:rgba(224,107,107,.08);border-color:rgba(224,107,107,.3);color:var(--ng);text-decoration:line-through}
+.gopt.grv{background:rgba(93,206,168,.07);border-color:var(--hb);color:var(--ok)}
+
+/* CLASSIFY */
+.qprompt{font-size:12px;color:var(--mu);margin-bottom:9px;font-weight:300}.qprompt strong{color:var(--tx);font-weight:500}
+.conf-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.cbtn{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--r);padding:12px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--mu);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.cbtn.confident:hover{border-color:var(--hb);background:var(--hbg);color:var(--how)}
+.cbtn.unsure:hover{border-color:var(--wb);background:var(--wbg);color:var(--what)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.choice{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--r);padding:12px 7px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--mu);transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.choice .cl{font-size:15px;font-family:'Instrument Serif',serif;font-style:italic}
+.choice .cs{font-size:9px;font-weight:300;color:var(--dm)}
+.choice.what:hover{border-color:var(--wb);background:var(--wbg);color:var(--what)}
+.choice.why:hover{border-color:var(--yb);background:var(--ybg);color:var(--why)}
+.choice.how:hover{border-color:var(--hb);background:var(--hbg);color:var(--how)}
+.choice:active{transform:scale(.96)}.choice:disabled{cursor:default}
+.choice.pok{background:rgba(93,206,168,.1);border-color:var(--hb);color:var(--ok)}
+.choice.png{background:rgba(224,107,107,.08);border-color:rgba(224,107,107,.3);color:var(--ng)}
+.choice.prv{background:rgba(93,206,168,.07);border-color:var(--hb);color:var(--ok)}
+
+/* CRITIQUE */
+.crit-prob{background:var(--sf2);border-left:3px solid var(--crit);border-radius:0 var(--r) var(--r) 0;padding:14px 16px;margin-bottom:14px}
+.crit-prob p{font-size:12px;color:var(--mu);line-height:1.7;font-weight:300}.crit-prob strong{color:var(--tx);font-weight:500}
+.ws-wrap{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--rl);padding:18px;margin-bottom:12px}
+.ws-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--crit);margin-bottom:10px}
+.ws-step{display:flex;gap:9px;padding:7px 4px;border-bottom:.5px solid var(--bd);font-size:12px;line-height:1.6;cursor:pointer;border-radius:4px;transition:background .15s;border-left:2px solid transparent}
+.ws-step:last-child{border-bottom:none}.ws-step:hover{background:var(--sf2)}
+.ws-step.sok{background:rgba(93,206,168,.07);border-left-color:var(--ok);padding-left:8px}
+.ws-step.sng{background:rgba(224,112,112,.07);border-left-color:var(--crit);padding-left:8px}
+.snum{font-family:'DM Mono',monospace;font-size:10px;color:var(--dm);flex-shrink:0;padding-top:2px;width:18px}
+.stxt{color:var(--mu);font-weight:300}
+.et-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.etbtn{background:var(--sf2);border:.5px solid var(--bd);border-radius:7px;padding:7px 10px;font-size:11px;color:var(--mu);cursor:pointer;transition:all .15s;text-align:left;font-family:'DM Sans',sans-serif}
+.etbtn:hover{border-color:var(--cb);background:var(--cbg);color:var(--crit)}
+.etbtn.sel{background:var(--cbg);border-color:var(--cb);color:var(--crit)}
+.etbtn:disabled{cursor:default}
+
+/* FEEDBACK */
+.fb{border-radius:var(--r);padding:12px 14px;font-size:12px;line-height:1.65;margin-bottom:10px;display:none;font-weight:300}
+.fb.show{display:block;animation:fu .25s ease}
+.fb.ok{background:rgba(93,206,168,.07);border:.5px solid rgba(93,206,168,.22);color:#a8e8d4}
+.fb.ng{background:rgba(224,107,107,.07);border:.5px solid rgba(224,107,107,.22);color:#f0a8a8}
+.fb-hd{font-weight:700;margin-bottom:3px;font-size:11px;letter-spacing:.03em}
+.fb-trap{margin-top:7px;padding-top:7px;border-top:.5px solid rgba(255,255,255,.06);font-size:11px;color:var(--dm)}
+.fb-trap strong{color:var(--what)}
+.fb-conf{color:var(--what);font-size:11px;margin-top:5px;padding:5px 9px;background:rgba(232,193,112,.06);border-radius:6px;display:none}
+.fb-conf.show{display:block}
+.sbb{background:rgba(155,140,255,.07);border:.5px solid rgba(155,140,255,.2);border-radius:var(--r);padding:11px 13px;font-size:12px;color:#d0cbff;margin-bottom:10px;display:none;font-weight:300;line-height:1.6}
+.sbb.show{display:block;animation:fu .3s ease}.sbb-hd{font-weight:700;color:var(--why);font-size:11px;margin-bottom:3px}
+.next-btn{width:100%;background:var(--sf2);border:.5px solid var(--bd);border-radius:var(--r);padding:11px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--mu);cursor:pointer;display:none;transition:border-color .2s,color .2s}
+.next-btn:hover{border-color:var(--bd2);color:var(--tx)}.next-btn.show{display:block;animation:fu .2s ease}
+
+/* ERROR LOG INPUT */
+.log-wrap{margin-top:9px;display:none}.log-wrap.show{display:block;animation:fu .2s ease}
+.log-hint{font-size:10px;color:var(--dm);margin-bottom:5px}
+.log-ta{width:100%;background:var(--sf2);border:.5px solid var(--bd);border-radius:var(--r);padding:9px 11px;font-size:11px;font-family:'DM Mono',monospace;color:var(--tx);outline:none;resize:vertical;min-height:64px;line-height:1.6;transition:border-color .2s}
+.log-ta:focus{border-color:var(--yb)}.log-ta::placeholder{color:var(--dm)}
+.log-save{margin-top:5px;background:var(--sf3);border:.5px solid var(--bd);border-radius:var(--r);padding:6px 12px;font-size:11px;font-family:'DM Sans',sans-serif;color:var(--mu);cursor:pointer;transition:all .15s}
+.log-save:hover{border-color:var(--bd2);color:var(--tx)}
+
+/* RESULTS */
+.res-wrap{padding:6px 0}
+.ring-outer{position:relative;width:96px;margin:0 auto 18px}
+.ring-svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--sf2);stroke-width:7}
+.ring-fg{fill:none;stroke:var(--why);stroke-width:7;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rnum{font-family:'Instrument Serif',serif;font-size:22px;color:var(--tx)}
+.rpct{font-size:10px;color:var(--mu)}
+.rtitle{font-family:'Instrument Serif',serif;font-size:clamp(20px,3.2vw,30px);line-height:1.2;text-align:center;margin-bottom:5px}
+.rsub{font-size:12px;color:var(--mu);text-align:center;margin-bottom:4px;font-weight:300}
+.rstreak{font-size:11px;color:var(--dm);text-align:center;margin-bottom:20px}
+.rstreak span{color:var(--what)}
+.tri-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:20px}
+.tri-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);margin-bottom:10px}
+.mastery-svg{width:190px;height:180px}
+.tg{fill:none;stroke:var(--bd);stroke-width:1}.tax{stroke:var(--bd);stroke-width:1}
+.tfill{fill:rgba(155,140,255,.1);stroke:var(--why);stroke-width:1.5;transition:all .9s ease}
+.tdot{fill:var(--sf);stroke-width:2;r:3}
+.tdot.what{stroke:var(--what)}.tdot.why{stroke:var(--why)}.tdot.how{stroke:var(--how)}
+.ttxt{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700}
+.ttxt.what{fill:var(--what)}.ttxt.why{fill:var(--why)}.ttxt.how{fill:var(--how)}
+.tpct{font-family:'DM Sans',sans-serif;font-size:8px;fill:var(--dm)}
+.breakdown{border:.5px solid var(--bd);border-radius:var(--rl);overflow:hidden;margin-bottom:18px}
+.bdr{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border-bottom:.5px solid var(--bd);font-size:11px;line-height:1.5}
+.bdr:last-child{border-bottom:none}
+.bdic{width:17px;height:17px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;margin-top:1px}
+.bdok{background:rgba(93,206,168,.14);color:var(--ok)}.bdng{background:rgba(224,107,107,.14);color:var(--ng)}
+.bdtx{flex:1;color:var(--mu);font-weight:300}.bdsb{font-size:9px;color:var(--dm);margin-top:1px}
+.bdtag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;flex-shrink:0;letter-spacing:.03em}
+.twhat{background:var(--wbg);color:var(--what)}.twhy{background:var(--ybg);color:var(--why)}
+.thow{background:var(--hbg);color:var(--how)}.tcrit{background:var(--cbg);color:var(--crit)}
+.res-btns{display:flex;gap:8px;justify-content:center}
+.rbtn{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--r);padding:9px 18px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--mu);cursor:pointer;transition:all .15s}
+.rbtn:hover{border-color:var(--bd2);color:var(--tx)}
+.rbtn.primary{background:var(--why);color:#0a0810;border-color:var(--why);font-weight:500}.rbtn.primary:hover{opacity:.85}
+
+/* ERROR LOG (day page) */
+.log-section{margin-top:24px}
+.log-sec-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);margin-bottom:8px}
+.log-entry{background:var(--sf);border:.5px solid var(--bd);border-radius:var(--r);padding:10px 12px;margin-bottom:7px;font-size:11px;line-height:1.65;color:var(--mu);font-weight:300;font-family:'DM Mono',monospace}
+.le-tag{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.le-crit{color:var(--crit)}.le-classify{color:var(--why)}.le-gap{color:var(--how)}
+
+/* TAXONOMY OVERLAY */
+.ov{position:fixed;inset:0;background:rgba(10,10,12,.9);z-index:200;display:none;align-items:center;justify-content:center}
+.ov.show{display:flex}
+.ovbox{background:var(--sf);border:.5px solid var(--bd2);border-radius:var(--rl);padding:24px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto}
+.ovbox h3{font-family:'Instrument Serif',serif;font-size:18px;margin-bottom:14px;color:var(--tx)}
+.txi{padding:9px 0;border-bottom:.5px solid var(--bd);font-size:12px;line-height:1.6;color:var(--mu);font-weight:300}
+.txi:last-child{border-bottom:none}.txi strong{color:var(--crit);font-weight:500}
+.ov-close{margin-top:14px;width:100%;background:var(--sf2);border:.5px solid var(--bd);border-radius:var(--r);padding:9px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--mu);cursor:pointer}
+.ov-close:hover{border-color:var(--bd2);color:var(--tx)}
+</style>
+</head>
+<body>
+
+<div style="display:flex;min-height:100vh">
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="wm">What · <em>Why</em> · How</div>
+    <small>xAI Finance Expert Prep</small>
+  </div>
+  <button class="daybtn active" onclick="selectDay(1)" id="db1">
+    <span class="dn">D1</span><div class="di"><div class="dname">Financial Statements</div><div class="dmods">M1 · Accrual, EBITDA, FCF</div><div class="dpbar"><div class="dpfill" id="dp1" style="width:0%"></div></div></div>
+  </button>
+  <button class="daybtn" onclick="selectDay(2)" id="db2">
+    <span class="dn">D2</span><div class="di"><div class="dname">Equity Valuation</div><div class="dmods">M2 · WACC, DCF, TV</div><div class="dpbar"><div class="dpfill" id="dp2" style="width:0%"></div></div></div>
+  </button>
+  <button class="daybtn" onclick="selectDay(3)" id="db3">
+    <span class="dn">D3</span><div class="di"><div class="dname">Fixed Income</div><div class="dmods">M3 · Duration, Convexity</div><div class="dpbar"><div class="dpfill" id="dp3" style="width:0%"></div></div></div>
+  </button>
+  <button class="daybtn" onclick="selectDay(4)" id="db4">
+    <span class="dn">D4</span><div class="di"><div class="dname">Derivatives + FX</div><div class="dmods">M4 · M5 · Options, Forwards</div><div class="dpbar"><div class="dpfill" id="dp4" style="width:0%"></div></div></div>
+  </button>
+  <button class="daybtn" onclick="selectDay(5)" id="db5">
+    <span class="dn">D5</span><div class="di"><div class="dname">Commodities + RE</div><div class="dmods">M6 · M7 · Roll yield, NOI</div><div class="dpbar"><div class="dpfill" id="dp5" style="width:0%"></div></div></div>
+  </button>
+  <button class="daybtn" onclick="selectDay(6)" id="db6">
+    <span class="dn">D6</span><div class="di"><div class="dname">Portfolio + Risk</div><div class="dmods">M8 · Sharpe, VaR, Attribution</div><div class="dpbar"><div class="dpfill" id="dp6" style="width:0%"></div></div></div>
+  </button>
+  <button class="daybtn" onclick="selectDay(7)" id="db7">
+    <span class="dn">D7</span><div class="di"><div class="dname">Assessment Mock</div><div class="dmods">All modules · Weakness-targeted</div><div class="dpbar"><div class="dpfill" id="dp7" style="width:0%"></div></div></div>
+  </button>
+  <div class="sb-section">
+    <div class="sb-sec-label">API Key</div>
+    <input type="password" class="sb-input" id="api-key" placeholder="sk-ant-…" autocomplete="off"/>
+  </div>
+  <div class="sb-section" style="margin-top:10px">
+    <button class="sb-link" onclick="showTaxonomy()">📋 Error taxonomy</button>
+    <button class="sb-link" onclick="showDayHome()">📓 Error log</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-col">
+
+  <!-- DAY HOME -->
+  <section id="s-day" class="screen active">
+    <div class="dh">
+      <h1 id="dh-title">Day 1 — <em>Financial Statements</em></h1>
+      <p id="dh-desc"></p>
+      <div class="mtags" id="dh-tags"></div>
+    </div>
+    <div class="mgrid">
+      <div class="mc" onclick="startMode('classify')">
+        <span class="mc-ic">🔀</span>
+        <div class="mc-nm">Classify</div>
+        <div class="mc-ds">Read a statement. Decide: What, Why, or How?</div>
+        <div class="mc-ct" id="mc-cls-ct"></div>
+      </div>
+      <div class="mc" onclick="startMode('gap')">
+        <span class="mc-ic">🔲</span>
+        <div class="mc-nm">Fill the Blank</div>
+        <div class="mc-ds">Retrieve the key concept word before the full statement.</div>
+        <div class="mc-ct" id="mc-gap-ct"></div>
+      </div>
+      <div class="mc" onclick="startMode('critique')">
+        <span class="mc-ic">🔍</span>
+        <div class="mc-nm">Critique</div>
+        <div class="mc-ds">Find the failing step in a plausible-but-wrong worked solution and name the error type.</div>
+        <div class="mc-ct" id="mc-crit-ct"></div>
+      </div>
+      <div class="mc" onclick="startMode('mock')">
+        <span class="mc-ic">⏱️</span>
+        <div class="mc-nm">Daily Mock</div>
+        <div class="mc-ds">Mixed session — all modes, weakness-weighted. Closest to the real assessment.</div>
+        <div class="mc-ct">All modes combined</div>
+      </div>
+    </div>
+    <div class="log-section" id="log-section" style="display:none">
+      <div class="log-sec-label">Error log — <span id="log-count">0</span> entries today</div>
+      <div id="log-entries"></div>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="s-load" class="screen">
+    <div style="text-align:center;padding:70px 0">
+      <div style="width:28px;height:28px;border:2px solid rgba(155,140,255,.2);border-top-color:var(--why);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px"></div>
+      <p style="font-size:12px;color:var(--mu);font-weight:300" id="load-msg">Generating questions…</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="s-game" class="screen">
+    <div class="gh">
+      <span class="gpill" id="gpill"></span>
+      <div class="gr">
+        <div class="gscore">Score <span id="gscore">0</span>/<span id="gof">8</span></div>
+        <div class="sbadge" id="sbadge">🔥 <span id="snum">2</span></div>
+      </div>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+
+    <div class="anchor-box" id="anchor-box">
+      <span class="anch-icon" id="anch-icon"></span>
+      <span class="anch-text" id="anch-text"></span>
+    </div>
+
+    <!-- CLASSIFY -->
+    <div id="md-cls" style="display:none">
+      <div class="card" id="cls-card">
+        <div class="cmeta"><span class="cctr" id="cls-n">1 of 8</span><span class="dchip" id="cls-diff">Easy</span></div>
+        <div class="stmt" id="cls-text"></div>
+      </div>
+      <div class="conf-row" id="cls-conf">
+        <button class="cbtn confident" onclick="setConf('confident')">● Confident</button>
+        <button class="cbtn unsure" onclick="setConf('unsure')">○ Not sure</button>
+      </div>
+      <div id="cls-choices" style="display:none">
+        <p class="qprompt">Is this a <strong>What</strong>, <strong>Why</strong>, or <strong>How</strong> statement about <span id="cls-topic"></span>?</p>
+        <div class="choices">
+          <button class="choice what" id="btn-what" onclick="pick('what')"><span class="cl">What</span><span class="cs">defines it</span></button>
+          <button class="choice why"  id="btn-why"  onclick="pick('why')"><span class="cl">Why</span><span class="cs">the reason</span></button>
+          <button class="choice how"  id="btn-how"  onclick="pick('how')"><span class="cl">How</span><span class="cs">the method</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAP -->
+    <div id="md-gap" style="display:none">
+      <div class="card" id="gap-card">
+        <div class="cmeta"><span class="cctr" id="gap-n">1 of 8</span><span class="dchip" id="gap-diff">Medium</span></div>
+        <div class="clabel lh">Fill the blank</div>
+        <div class="stmt" id="gap-sent"></div>
+      </div>
+      <div class="gopts" id="gap-opts"></div>
+    </div>
+
+    <!-- CRITIQUE -->
+    <div id="md-crit" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span class="cctr" id="crit-n">1 of 5</span>
+        <span class="dchip dh2">Hard</span>
+      </div>
+      <div class="crit-prob"><div style="font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin-bottom:6px">Problem</div><p id="crit-prob-text"></p></div>
+      <div class="ws-wrap">
+        <div class="ws-label">Worked solution — tap the failing step</div>
+        <div id="crit-steps"></div>
+      </div>
+      <div id="crit-et-row" style="display:none">
+        <p class="qprompt" style="margin-bottom:9px">Name the error type:</p>
+        <div class="et-grid" id="crit-et-btns"></div>
+      </div>
+    </div>
+
+    <div class="sbb" id="sbb"></div>
+    <div class="fb" id="fb"></div>
+    <div class="log-wrap" id="log-wrap">
+      <div class="log-hint">📓 Log this miss: <em style="color:var(--mu)">I assumed X; correct convention is Y; the tell was Z</em></div>
+      <textarea class="log-ta" id="log-ta" placeholder="I assumed…"></textarea>
+      <button class="log-save" onclick="saveLog()">Save to error log</button>
+    </div>
+    <button class="next-btn" id="next-btn" onclick="advance()">Next →</button>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="s-results" class="screen">
+    <div class="res-wrap">
+      <div class="ring-outer">
+        <svg class="ring-svg" viewBox="0 0 96 96"><circle class="ring-bg" cx="48" cy="48" r="43"/><circle class="ring-fg" id="ring-fg" cx="48" cy="48" r="43"/></svg>
+        <div class="ring-center"><span class="rnum" id="rnum">0</span><span class="rpct" id="rpct">0%</span></div>
+      </div>
+      <div class="rtitle" id="rtitle"></div>
+      <div class="rsub" id="rsub"></div>
+      <div class="rstreak" id="rstreak"></div>
+      <div class="tri-wrap">
+        <div class="tri-label">Mastery map — classify accuracy</div>
+        <svg class="mastery-svg" viewBox="0 0 190 180">
+          <polygon class="tg" points="95,16 178,146 12,146"/>
+          <polygon class="tg" points="95,48 150,136 40,136"/>
+          <polygon class="tg" points="95,80 122,126 68,126"/>
+          <line class="tax" x1="95" y1="91" x2="95" y2="16"/>
+          <line class="tax" x1="95" y1="91" x2="178" y2="146"/>
+          <line class="tax" x1="95" y1="91" x2="12" y2="146"/>
+          <polygon class="tfill" id="tfill" points="95,91 95,91 95,91"/>
+          <circle class="tdot what" id="td-what" cx="95" cy="16" r="3"/>
+          <circle class="tdot why"  id="td-why"  cx="178" cy="146" r="3"/>
+          <circle class="tdot how"  id="td-how"  cx="12"  cy="146" r="3"/>
+          <text class="ttxt what" x="95" y="10" text-anchor="middle">WHAT</text>
+          <text class="tpct" id="tp-what" x="95" y="32" text-anchor="middle">0%</text>
+          <text class="ttxt why" x="183" y="160" text-anchor="start">WHY</text>
+          <text class="tpct" id="tp-why" x="166" y="134" text-anchor="middle">0%</text>
+          <text class="ttxt how" x="7" y="160" text-anchor="end">HOW</text>
+          <text class="tpct" id="tp-how" x="24" y="134" text-anchor="middle">0%</text>
+        </svg>
+      </div>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="res-btns">
+        <button class="rbtn" onclick="showDayHome()">Back to day</button>
+        <button class="rbtn primary" onclick="replayMode()">Play again →</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- TAXONOMY OVERLAY -->
+<div class="ov" id="tax-ov">
+  <div class="ovbox">
+    <h3>Error taxonomy — grading checklist (L3)</h3>
+    <div class="txi"><strong>Sign / direction error</strong> — cash outflow booked positive; put-call parity dividend sign wrong; FX rate inverted</div>
+    <div class="txi"><strong>Period / rate mismatch</strong> — annual rate on a semiannual period; ModDur divided by (1+y) not (1+y/k)</div>
+    <div class="txi"><strong>Unit error</strong> — bps vs %, thousands vs millions, clean vs dirty price</div>
+    <div class="txi"><strong>Terminal value error</strong> — g ≥ WACC; TV discounted wrong number of periods; inconsistent mid-year convention</div>
+    <div class="txi"><strong>Book vs market weights</strong> — using book equity or face-value debt in WACC; using coupon rate as cost of debt</div>
+    <div class="txi"><strong>Double-counting</strong> — financing costs in FCF and in discount rate; tax shield counted twice</div>
+    <div class="txi"><strong>Wrong metric answered</strong> — IRR when MOIC was asked; EV when equity value was asked; cap rate when IRR was asked</div>
+    <div class="txi"><strong>Distractor accepted</strong> — book value, face value, or coupon used when market / YTM required</div>
+    <div class="txi"><strong>Unstated assumption</strong> — convention choice not declared (mid-year, compounding frequency, day count)</div>
+    <div class="txi"><strong>Direction / convention error</strong> — inverting FX quote ratio; contango vs backwardation direction</div>
+    <button class="ov-close" onclick="hideTaxonomy()">Close</button>
+  </div>
+</div>
+
+<script>
+/* ── SEED DATA ── */
+const GOLD = [
+  {id:"M1-01",module:"M1",difficulty:4,problem:"A software firm spends 200 on development. Policy A expenses it; Policy B capitalizes and amortizes over 4 years straight-line. Tax 25%. In year 1, how much does EBITDA differ? How much does FCFF differ?",
+   gold_answer:["EBITDA under A is reduced by the full 200; under B only amortization (50) hits P&L and is excluded from EBITDA. EBITDA is 200 higher under B.","FCFF = EBIT(1−t) + D&A − capex. Under A: EBIT 200 lower → EBIT(1−t) 150 lower; no capex. Under B: EBIT 50 lower → EBIT(1−t) 37.5 lower; add D&A 50; subtract capex 200.","Diff (B−A): (−37.5+50−200)−(−150) = −37.5.","FCFF is 37.5 LOWER under capitalization: tax deduction deferred."],
+   answer:"EBITDA +200 under B; FCFF −37.5 under B",trap:"Believing capitalization is FCF-neutral because the same 200 of cash leaves — it is not; the tax shield timing changes.",
+   what:"Capitalization is an accounting treatment that classifies a cash outflow as an asset rather than an immediate expense.",
+   why:"The choice matters because it shifts the tax shield to future periods, reducing current-year FCFF even though the cash spent is identical.",
+   how:"FCFF (capitalize) = EBIT(1−t)+D&A−capex; EBIT is 50 lower (amortization), D&A adds 50 back, capex subtracts 200; net vs expensing = −37.5."},
+  {id:"M2-01",module:"M2",difficulty:5,problem:"DCF: 5-year explicit period, year-5 FCF=100, WACC 8%, g=2%, mid-year convention. What is PV of terminal value? What must you state?",
+   gold_answer:["TV at end of year 5 = 100×1.02/(0.08−0.02)=1,700.","Consistent mid-year: discount at t=4.5. PV=1,700/1.08^4.5=1,202.4.","End-of-year alternative: 1,700/1.08^5=1,157.0.","Must state which convention is applied to the TV."],
+   answer:"1,202.4 (mid-year consistent); 1,157.0 (end-of-year) — declare which",trap:"Mixing mid-year for the explicit period and end-of-year for the TV without declaring it.",
+   what:"Terminal value is the present value of all cash flows beyond the explicit forecast period, estimated as a perpetuity.",
+   why:"The mid-year convention matters because it shifts the TV discount by half a period, which on a large TV is a material difference (45 points here).",
+   how:"TV=FCF_6/(WACC−g); under mid-year convention discount at t=4.5 not t=5.0: PV=1,700/1.08^4.5=1,202.4."},
+  {id:"M2-02",module:"M2",difficulty:3,problem:"Compute WACC. Shares: 50m at 40. Book equity 800m. Debt: face 1,000m, price 92, YTM 6.5%, coupon 5%. Cost of equity 11%. Tax 25%.",
+   gold_answer:["Market equity=2,000m (50m×40). Book 800m is a distractor.","Market debt=920m (1,000×0.92). Face is a distractor.","Cost of debt=YTM 6.5%. Coupon 5% is a distractor.","WACC=0.685×11%+0.315×6.5%×0.75=9.07%."],
+   answer:"9.07%",trap:"Using book equity, face-value debt, or the coupon rate — three separate baits in one problem.",
+   what:"WACC is the market-value-weighted average of a firm's cost of equity and after-tax cost of debt.",
+   why:"Market weights are required because they reflect the true opportunity cost of capital; book weights overstate equity at distressed firms and understate it at growth firms.",
+   how:"E=50m×40=2,000m; D=1,000×0.92=920m; Ke=11%; Kd=YTM=6.5%; WACC=2000/2920×11%+920/2920×6.5%×0.75=9.07%."},
+  {id:"M3-01",module:"M3",difficulty:4,problem:"3-year bond, 6% coupon semiannual, trades at par (YTM 6%). Compute modified duration in years.",
+   gold_answer:["Work in semiannual periods: 6 periods, coupon 3, rate 3%.","Macaulay duration = 5.580 periods = 2.790 years.","Modified duration = 5.580/1.03 = 5.417 periods = 2.709 years."],
+   answer:"2.71 years",trap:"Dividing annual Macaulay by (1+0.06) instead of (1+0.06/2) — gives 2.632, a plausible 3% error.",
+   what:"Modified duration is the percentage price change of a bond per 100 bp change in yield.",
+   why:"Duration fails because price/yield is convex — it understates gains and overstates losses; convexity corrects for this.",
+   how:"ModDur = MacDur(periods)/(1+y/k) = 5.580/1.03 = 5.417 periods = 2.709 years; note k=2 for semiannual."},
+  {id:"M3-02",module:"M3",difficulty:3,problem:"Callable and non-callable bond both yield 5%. Rates fall 100bp. Why may the callable gain less than duration predicts? State sign of convexity.",
+   gold_answer:["Investor is short a call to issuer. As rates fall, call moves toward money, capping price near call price.","Effective duration shortens as rates fall — opposite of non-callable.","Convexity is negative in the region around the call.","Standard convexity adjustment subtracts rather than adds."],
+   answer:"Negative convexity; duration-only estimate overstates the price gain",trap:"Assuming convexity is always positive because it is for option-free bonds.",
+   what:"Negative convexity describes the price/yield relationship of a callable bond where price appreciation slows as yields fall toward the call strike.",
+   why:"The embedded call caps the bond's price upside because the issuer will refinance, so duration-based gains are systematically overstated.",
+   how:"ΔP/P ≈ −ModDur·Δy + ½·Convexity·Δy²; callable bond has negative Convexity near the call price, so the convexity term subtracts rather than adds."},
+  {id:"M4-01",module:"M4",difficulty:4,problem:"Stock=100. 1-yr European call@100=10. rf=5% continuous. PV(div)=2. Arbitrage-free put price?",
+   gold_answer:["C−P=S−PV(div)−K·e^(−rT).","K·e^(−rT)=100×e^(−0.05)=95.123.","P=10−100+2+95.123=7.12."],
+   answer:"7.12",trap:"Subtracting PV(dividends) instead of adding — yields 3.12, which looks entirely reasonable.",
+   what:"Put-call parity is a no-arbitrage relationship stating that the price of a call and put with the same strike and expiry determine each other given spot and the risk-free rate.",
+   why:"Dividends reduce the forward price of the stock, which raises put value and reduces call value; the parity formula must reflect this.",
+   how:"P=C−S+PV(div)+K·e^(−rT)=10−100+2+95.123=7.12; dividends add to P because they are not received by the call holder."},
+  {id:"M5-01",module:"M5",difficulty:4,problem:"Spot USD/CAD=1.3500. USD rate 5%, CAD rate 3%, annually compounded. 1-year forward under CIP? Is CAD at premium or discount?",
+   gold_answer:["USD/CAD: USD is base, CAD is quote.","F=1.3500×1.03/1.05=1.3243.","Fewer CAD per USD forward → CAD at premium. Higher-rate currency (USD) at discount."],
+   answer:"1.3243; CAD at a forward premium",trap:"Inverting the rate ratio (gives 1.3771) and concluding the higher-rate currency appreciates forward.",
+   what:"Covered interest parity (CIP) is a no-arbitrage condition where the forward exchange rate adjusts so that hedged returns are equal across currencies.",
+   why:"If CIP fails, investors could borrow cheaply, convert, invest at a higher rate, and lock in the forward — a riskless profit that arbitrage eliminates.",
+   how:"F=S×(1+r_quote)/(1+r_base)=1.3500×1.03/1.05=1.3243; CAD (quote, lower rate) at premium because fewer units needed per dollar forward."},
+  {id:"M6-01",module:"M6",difficulty:4,problem:"Index holds front-month crude. Spot stays at 80. Constant contango: each next-month contract is 2 above the expiring one. Approximate annual return from rolling monthly?",
+   gold_answer:["Each month: held contract converges to 80; replacement costs 82.","Loss per roll: 2/82=2.44%.","12 rolls: (1−0.0244)^12−1≈−25.7%.","Index loses ~26% while spot is flat — contango produces negative roll yield."],
+   answer:"≈ −26%; negative roll yield from persistent contango",trap:"Assuming a flat spot price implies a flat index return.",
+   what:"Roll yield is the gain or loss from periodically replacing expiring futures contracts with next-month contracts at a different price.",
+   why:"Persistent contango (upward-sloping curve) forces buyers to continuously pay above spot for the replacement contract, creating a structural drag on long index returns.",
+   how:"Roll loss per period = (next contract price − spot)/next price; over 12 months: (1−2/82)^12−1≈−25.7%."},
+  {id:"M7-01",module:"M7",difficulty:2,problem:"Property NOI=500k, price=8.0m, 5.0m I/O loan at 5.0%. Going-in cap rate? Year-1 cash-on-cash? Why is neither the levered IRR?",
+   gold_answer:["Cap rate=500k/8.0m=6.25%.","Debt service=250k; cash to equity=250k; equity=3.0m; cash-on-cash=8.33%.","Neither is IRR: cap rate ignores leverage; cash-on-cash ignores exit, capex, NOI growth, amortization."],
+   answer:"6.25% cap rate; 8.33% cash-on-cash; neither reflects exit or timing",trap:"Reporting cash-on-cash as the levered IRR — a very common conflation.",
+   what:"Cap rate is a single-period unlevered income yield (NOI/Price); cash-on-cash is a single-period levered income yield (cash to equity/equity invested).",
+   why:"Neither captures value creation from appreciation, amortization, or the timing of cash flows — the IRR does.",
+   how:"Cap rate=NOI/Price=500k/8m=6.25%; CoC=(NOI−debt service)/equity=(500−250)/3000=8.33%; IRR requires a full proforma including exit."},
+  {id:"M8-01",module:"M8",difficulty:2,problem:"Fund: +50% year 1, −50% year 2. Pitch deck: 'average annual return 0.0%'. Defensible? Actual outcome and correct figure?",
+   gold_answer:["Arithmetic mean=(50−50)/2=0.0% — technically correct but misleading.","Cumulative: 1.50×0.50=0.75 → −25%.","CAGR=0.75^0.5−1=−13.4%.","Correct figure for a multi-period track record is the time-weighted geometric return."],
+   answer:"Not defensible as a track record; −25% cumulative, −13.4% CAGR",trap:"Accepting the arithmetic mean as the performance figure because it is technically correctly computed.",
+   what:"The geometric (compound) mean return is the constant per-period return that produces the same terminal wealth as the actual return sequence.",
+   why:"Arithmetic mean overstates investor experience whenever returns are volatile because it ignores the order and compounding of gains and losses.",
+   how:"CAGR=(ending wealth/beginning wealth)^(1/n)−1=(0.75)^0.5−1=−13.4%; arithmetic mean is not the correct multi-period measure."}
+];
+
+const CRITIQUES = [
+  {id:"C-01",module:"M2",problem:GOLD.find(g=>g.id==="M2-02").problem,
+   flawed:"Equity weight uses book equity 800m and debt uses face value 1,000m: E=44.4%, D=55.6%. Cost of debt = coupon 5%. WACC=0.444×11%+0.556×5%×0.75=4.89%+2.08%=6.97%.",
+   failing:0,error_types:["book vs market weights","distractor accepted"],correct:"9.07%",
+   critique:"Incorrect. Step 1 uses book equity and face-value debt; WACC weights must be market values (2,000m equity, 920m debt). Cost of debt must be the YTM 6.5%, not the coupon. Correct WACC is 9.07%. The error is attractive because all three wrong inputs were given in the problem."},
+  {id:"C-02",module:"M3",problem:GOLD.find(g=>g.id==="M3-01").problem,
+   flawed:"Macaulay duration is 2.790 years. Modified duration = 2.790/(1+0.06) = 2.632 years.",
+   failing:1,error_types:["period/rate mismatch"],correct:"2.709 years",
+   critique:"Incorrect. Step 2 divides by the annual yield (1.06); the bond compounds semiannually so the divisor must be (1+y/k)=(1+0.03)=1.03. Correct modified duration is 2.709 years. The error is easy to miss because the Macaulay figure is correct and the magnitude is plausible."},
+  {id:"C-03",module:"M4",problem:GOLD.find(g=>g.id==="M4-01").problem,
+   flawed:"Put-call parity: P=C−S−PV(div)+K·e^(−rT)=10−100−2+95.123=3.123.",
+   failing:0,error_types:["sign error"],correct:"7.12",
+   critique:"Incorrect. The dividend term carries the wrong sign: PV(div) must be added to the put price because dividends reduce the forward price of the stock, raising put value. Correct put is 7.12. The entire downstream answer inherits this sign error."},
+  {id:"C-04",module:"M5",problem:GOLD.find(g=>g.id==="M5-01").problem,
+   flawed:"F=1.3500×1.05/1.03=1.3762. USD/CAD rises, so CAD is at a forward discount — consistent with the US having the higher rate.",
+   failing:0,error_types:["direction/convention error"],correct:"1.3243, CAD at a forward premium",
+   critique:"Incorrect. In USD/CAD, USD is the base so the base-currency rate goes in the denominator: F=S×(1+r_CAD)/(1+r_USD)=1.3243. The higher-rate currency (USD) trades at a forward discount, not a premium. The logic is internally consistent but built on an inverted rate ratio."},
+  {id:"C-05",module:"M1",problem:GOLD.find(g=>g.id==="M1-01").problem,
+   flawed:"EBITDA rises 200 under capitalization, but free cash flow is identical under both policies — the same 200 of cash leaves the business either way.",
+   failing:1,error_types:["double-counting / omitted tax effect"],correct:"FCFF is 37.5 lower under capitalization in year 1",
+   critique:"Incorrect. The pre-tax cash outflow is identical but the tax shield is not: expensing deducts 200 immediately; capitalizing deducts only 50 in year 1. FCFF is 37.5 lower under capitalization. The claim is seductive because 'same cash out' is true pre-tax."},
+  {id:"C-06",module:"M2",problem:GOLD.find(g=>g.id==="M2-01").problem,
+   flawed:"TV=100×1.02/(0.08−0.02)=1,700. Discount at 1.08^5=1,157.0. Explicit period cash flows discounted mid-year at t=0.5 through 4.5.",
+   failing:1,error_types:["unstated assumption","period/rate mismatch"],correct:"1,202.4 under consistent mid-year treatment",
+   critique:"Internally inconsistent rather than arithmetically wrong. The solution applies mid-year discounting to the explicit period but end-of-year discounting to the terminal value. Under a consistent mid-year convention the TV discounts at t=4.5, giving 1,202.4. Either convention is defensible if declared; mixing them is not."}
+];
+
+const ERROR_TYPES=["Sign / direction error","Period / rate mismatch","Unit error","Terminal value error","Book vs market weights","Double-counting","Wrong metric answered","Distractor accepted","Unstated assumption","Direction / convention error"];
+
+const DAY_CFG=[
+  {day:1,em:"Financial Statements",modules:["M1"],desc:"Accrual vs cash, EBITDA→FCF bridge, capitalized vs expensed, working capital mechanics, deferred tax, revenue recognition, quality-of-earnings red flags."},
+  {day:2,em:"Equity Valuation",modules:["M2"],desc:"FCFF vs FCFE, WACC construction, CAPM inputs, terminal value (Gordon vs exit), mid-year convention, EV→equity bridge, dilution, comps normalization."},
+  {day:3,em:"Fixed Income",modules:["M3"],desc:"Price/yield, clean vs dirty, day counts, YTM vs spot vs forward, bootstrapping, Macaulay/modified/effective duration, convexity, key-rate duration, credit spreads, callable bond negative convexity."},
+  {day:4,em:"Derivatives + FX",modules:["M4","M5"],desc:"Forwards vs futures, put-call parity, Black-Scholes intuition, the Greeks, delta hedging, implied vs realized vol, vol smile, swap valuation, FX conventions, covered/uncovered interest parity, carry trade."},
+  {day:5,em:"Commodities + Real Estate",modules:["M6","M7"],desc:"Cost of carry, contango/backwardation, convenience yield, roll yield drag, NOI construction, cap rate vs IRR, DSCR/LTV, unlevered vs levered IRR, waterfall/promote structures."},
+  {day:6,em:"Portfolio + Risk",modules:["M8"],desc:"Sharpe/Sortino/IR, alpha vs beta, factor models, VaR and its three failure modes, expected shortfall, tracking error, Brinson attribution, geometric vs arithmetic return."},
+  {day:7,em:"Assessment Mock",modules:["M1","M2","M3","M4","M5","M6","M7","M8"],desc:"90-minute mock — all modules, weakness-targeted. Mixed modes. Structured closest to the actual L2/L3 assessment format."}
+];
+
+const ANCHORS={
+  M1:{icon:"📋",text:"Picture every accounting entry split in two: when cash actually moves, and when the economic event truly occurred. That gap is the whole subject."},
+  M2:{icon:"🏗️",text:"Picture building a company's value from its future cash flows — then working backwards through leverage and market pricing to get to a share price."},
+  M3:{icon:"🎯",text:"Picture a bond as a stream of promises. Duration is how sensitive those promises are to rates — convexity is why that sensitivity isn't a straight line."},
+  M4:{icon:"⚖️",text:"Picture derivatives as bets about the future, priced so that no free lunch exists today. Every formula is just that no-arbitrage condition made precise."},
+  M5:{icon:"🌐",text:"Picture two interest-rate environments connected by an exchange rate. Covered interest parity says you can't earn more by going abroad and hedging — if you could, it'd already be crowded out."},
+  M6:{icon:"🛢️",text:"Picture a futures index as a rolling bet, not a commodity position. Each time you replace an expiring contract at a higher price (contango), you're paying a hidden tax on staying long."},
+  M7:{icon:"🏢",text:"Picture real estate as a private DCF — NOI is the cash flow, cap rate is a rough yield, and IRR captures the full picture including how and when you exit."},
+  M8:{icon:"📐",text:"Picture a portfolio as a bundle of risk exposures. Every return metric asks: what were you paid per unit of a specific risk, and did you define that risk correctly?"}
+};
+
+/* ── STATE ── */
+let curDay=1,curMode='classify',cards=[],idx=0,score=0,streak=0,bestStreak=0,prevStreak=0;
+let results=[],reviewQ=[],curConf=null,selStep=null,selET=null,sessMods=[];
+let dayProgress={},errorLog=[];
+
+function load(){try{const s=localStorage.getItem('wwh-xai');if(s){const p=JSON.parse(s);dayProgress=p.dp||{};errorLog=p.el||[];}}catch(e){}}
+function save(){try{localStorage.setItem('wwh-xai',JSON.stringify({dp:dayProgress,el:errorLog}))}catch(e){}}
+load();
+
+/* ── INIT ── */
+function selectDay(d){
+  curDay=d;
+  document.querySelectorAll('.daybtn').forEach((b,i)=>b.classList.toggle('active',i===d-1));
+  showDayHome();
+}
+
+function showDayHome(){
+  const cfg=DAY_CFG[curDay-1];
+  document.getElementById('dh-title').innerHTML=`Day ${curDay} — <em>${cfg.em}</em>`;
+  document.getElementById('dh-desc').textContent=cfg.desc;
+  const tags=document.getElementById('dh-tags');
+  tags.innerHTML=cfg.modules.map(m=>`<span class="mtag">${m}</span>`).join('')+'<span class="mtag crit">Critique</span>';
+
+  const gold=GOLD.filter(g=>cfg.modules.includes(g.module));
+  const crits=CRITIQUES.filter(c=>cfg.modules.includes(c.module));
+  document.getElementById('mc-cls-ct').textContent=`${gold.length} concept cards`;
+  document.getElementById('mc-gap-ct').textContent=`${gold.length} retrieval cards`;
+  document.getElementById('mc-crit-ct').textContent=`${crits.length} grading exercises`;
+
+  const dayLogs=errorLog.filter(e=>e.day===curDay);
+  const ls=document.getElementById('log-section');
+  ls.style.display=dayLogs.length?'block':'none';
+  document.getElementById('log-count').textContent=dayLogs.length;
+  document.getElementById('log-entries').innerHTML=dayLogs.map(e=>`
+    <div class="log-entry">
+      <div class="le-tag le-${e.mode}">${e.mode.toUpperCase()} · ${e.module}</div>
+      ${escH(e.text)}
+    </div>`).join('');
+
+  show('s-day');
+}
+
+/* ── MODE START ── */
+async function startMode(mode){
+  curMode=mode;
+  sessMods=DAY_CFG[curDay-1].modules;
+  const key=document.getElementById('api-key').value.trim();
+
+  if(mode==='critique'||mode==='mock'){
+    const items=CRITIQUES.filter(c=>sessMods.includes(c.module));
+    if(!items.length){alert('No critique items for today\'s modules yet.');return;}
+    cards=shuffle([...items]).slice(0,mode==='mock'?3:items.length);
+    startGame();return;
+  }
+
+  // classify or gap — try AI generation first, fall back to gold items
+  const goldItems=GOLD.filter(g=>sessMods.includes(g.module));
+  if(!key){
+    cards=shuffle(goldItems.map(g=>goldToCard(g,mode))).slice(0,8);
+    startGame();return;
+  }
+
+  show('s-load');
+  document.getElementById('load-msg').textContent=`Generating ${mode} cards for Day ${curDay}…`;
+
+  try{
+    const cfg=DAY_CFG[curDay-1];
+    const seedMap={M1:"accrual vs cash, EBITDA→FCF bridge, capitalized vs expensed, working capital, deferred tax, revenue recognition, quality-of-earnings",M2:"FCFF vs FCFE, WACC, CAPM, terminal value, mid-year convention, EV bridge, dilution, comps",M3:"clean vs dirty price, YTM, bootstrapping, Macaulay/modified/effective duration, convexity, key-rate duration, DV01, credit spreads, callable bond",M4:"forwards vs futures, put-call parity, Black-Scholes, the Greeks, delta hedging, implied vol, vol smile, swap valuation",M5:"base/quote convention, covered interest parity, forward points, cross rates, carry trade, transaction vs translation exposure",M6:"cost of carry, contango, backwardation, convenience yield, roll yield, storage costs",M7:"NOI, cap rate vs IRR, DSCR, LTV, levered vs unlevered IRR, waterfall/promote",M8:"Sharpe/Sortino/IR, alpha vs beta, factor models, VaR failure modes, tracking error, Brinson attribution, geometric vs arithmetic return"};
+    const concepts=cfg.modules.map(m=>`${m}: ${seedMap[m]||m}`).join('; ');
+
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:3000,messages:[{role:'user',content:
+        `You are an xAI Finance Expert exam prep engine. Generate exactly 8 WHAT/WHY/HOW cards covering: ${concepts}
+
+Each card is a concise statement (max 20 words) that is unambiguously WHAT, WHY, or HOW.
+- WHAT: definition or description of what something IS
+- WHY: the economic reason it exists AND one condition where the usual interpretation misleads  
+- HOW: executable procedure with the specific convention stated (compounding frequency, sign, weight type, day count)
+
+Required fields:
+- text: the statement (do NOT use the words what/why/how in it)
+- answer: "what"|"why"|"how"
+- difficulty: "easy"|"medium"|"hard"
+- module: one of ${cfg.modules.join('|')}
+- explanation: one sentence starting "What —", "Why —", or "How —"
+- trap: the single most common wrong belief about this (1 sentence)
+- gap: {"before":"...","blank":"one key concept word","after":"...","options":["correct","distractor1","distractor2","distractor3"],"correct":"same as blank"}
+
+Hard cards must exploit one of: sign error trap, convention ambiguity, distractor input, counterintuitive result.
+Respond ONLY with valid JSON array.`}]})});
+
+    if(!r.ok)throw new Error('api');
+    const d=await r.json();
+    let raw=d.content.map(c=>c.text||'').join('').replace(/\`\`\`json|\`\`\`/g,'').trim();
+    const parsed=JSON.parse(raw);
+    if(!Array.isArray(parsed)||parsed.length<4)throw new Error('bad');
+    cards=shuffle(parsed).slice(0,8);
+  }catch(e){
+    cards=shuffle(goldItems.map(g=>goldToCard(g,mode))).slice(0,8);
+  }
+  startGame();
+}
+
+function goldToCard(g,mode){
+  // Rotate through what/why/how faces from the gold item
+  const faces=['what','why','how'];
+  const fi=Math.floor(Math.random()*3);
+  const face=faces[fi];
+  const text=g[face]||g.gold_answer[0];
+  return{text,answer:face,difficulty:g.difficulty<=2?'easy':g.difficulty<=3?'medium':'hard',
+    module:g.module,explanation:`${face.charAt(0).toUpperCase()+face.slice(1)} — ${g.trap}`,trap:g.trap,
+    gap:makeGap(text)};
+}
+
+function makeGap(text){
+  if(!text)return null;
+  const words=text.split(' ');
+  const stops=new Set(['that','this','with','from','into','when','than','were','have','been','they','their','also','some','very','each','over','under','such','both','then','does','being','which','where','there','these','those']);
+  let cands=[];
+  for(let i=2;i<words.length-1;i++){
+    const w=words[i].replace(/[^a-zA-Z0-9%.]/g,'').toLowerCase();
+    if(w.length>=4&&!stops.has(w))cands.push({i,raw:words[i],w});
+  }
+  if(!cands.length)return null;
+  const pick=cands[Math.floor(cands.length/2)];
+  const raw=pick.raw.replace(/[.,;:]$/,'');
+  const distractors=getDistractors(raw.toLowerCase());
+  return{before:words.slice(0,pick.i).join(' ')+' ',blank:raw,after:(words[pick.i].match(/[.,;:]$/)?words[pick.i].slice(-1):'')+' '+words.slice(pick.i+1).join(' '),options:shuffle([raw,...distractors]),correct:raw};
+}
+
+const DIST={earned:['paid','invoiced','received'],revenue:['income','profit','cash'],profitability:['revenue','spending','margin'],incurred:['invoiced','approved','paid'],manipulating:['inflating','hiding','reporting'],receivable:['payable','ledger','deferred'],GAAP:['SEC','CRA','FASB'],asset:['expense','liability','deduction'],principal:['balance','deposit','rate'],faster:['larger','earlier','safer'],compounded:['calculated','earned','withdrawn'],market:['book','face','par'],duration:['convexity','yield','maturity'],modified:['effective','Macaulay','dollar'],semiannual:['annual','monthly','quarterly'],forward:['spot','futures','swap'],base:['quote','counter','foreign'],contango:['backwardation','inversion','premium'],roll:['spot','carry','basis'],NOI:['EBITDA','revenue','FCF'],geometric:['arithmetic','weighted','simple'],VaR:['shortfall','volatility','beta'],yield:['price','coupon','maturity'],discount:['hurdle','cap','required'],equity:['debt','book','retained'],weighted:['average','blended','mixed'],leverage:['ratio','multiple','factor']};
+function getDistractors(w){return DIST[w]||['alternative A','alternative B','alternative C'];}
+
+/* ── GAME ENGINE ── */
+function startGame(){
+  idx=0;score=0;streak=0;bestStreak=0;prevStreak=0;results=[];reviewQ=[];curConf=null;selStep=null;selET=null;
+  const cfg=DAY_CFG[curDay-1];
+  document.getElementById('gpill').textContent=`Day ${curDay} · ${cfg.em} · ${modeName(curMode)}`;
+  document.getElementById('cls-topic').textContent=cfg.em;
+  document.getElementById('gof').textContent=cards.length;
+  const m=ANCHORS[sessMods[0]]||{icon:'💡',text:'Work through each card carefully — the traps are the point.'};
+  document.getElementById('anch-icon').textContent=m.icon;
+  document.getElementById('anch-text').textContent=m.text;
+  show('s-game');renderCard();
+}
+
+function modeName(m){return{classify:'Classify',gap:'Fill the Blank',critique:'Critique',mock:'Mock'}[m]||m;}
+
+function renderCard(){
+  const c=cards[idx];if(!c)return showResults();
+  document.getElementById('pfill').style.width=(idx/cards.length*100)+'%';
+  document.getElementById('gscore').textContent=score;
+  document.getElementById('gof').textContent=cards.length;
+  const ab=document.getElementById('anchor-box');
+  ab.className=idx===0?'anchor-box show':'anchor-box';
+  ['fb','sbb'].forEach(id=>{const e=document.getElementById(id);e.className=e.className.split(' ')[0];e.innerHTML='';});
+  document.getElementById('next-btn').className='next-btn';
+  document.getElementById('next-btn').onclick=advance;
+  document.getElementById('log-wrap').className='log-wrap';
+  document.getElementById('log-ta').value='';
+  ['md-cls','md-gap','md-crit'].forEach(id=>document.getElementById(id).style.display='none');
+  if(curMode==='critique'||curMode==='mock')renderCrit(c);
+  else if(curMode==='gap')renderGap(c);
+  else renderCls(c);
+  updateStreak();
+}
+
+function renderCls(c){
+  document.getElementById('md-cls').style.display='block';
+  setChip('cls-diff',c.difficulty,c._rev);
+  document.getElementById('cls-n').textContent=(idx+1)+' of '+cards.length;
+  document.getElementById('cls-text').textContent=c.text;
+  document.getElementById('cls-card').className='card';
+  document.getElementById('cls-conf').style.display='grid';
+  document.getElementById('cls-choices').style.display='none';
+  curConf=null;
+  ['btn-what','btn-why','btn-how'].forEach(id=>{const b=document.getElementById(id);b.className='choice '+id.replace('btn-','');b.disabled=false;});
+}
+
+function setConf(level){curConf=level;document.getElementById('cls-conf').style.display='none';document.getElementById('cls-choices').style.display='block';}
+
+function pick(choice){
+  const c=cards[idx];const ok=choice===c.answer;
+  prevStreak=streak;
+  if(ok){score++;streak++;if(streak>bestStreak)bestStreak=streak;}else streak=0;
+  results.push({text:c.text,answer:c.answer,picked:choice,correct:ok,type:'classify',conf:curConf,module:c.module||sessMods[0],rev:c._rev});
+  ['btn-what','btn-why','btn-how'].forEach(id=>document.getElementById(id).disabled=true);
+  document.getElementById('btn-'+choice).className='choice '+(ok?'pok':'png');
+  if(!ok)document.getElementById('btn-'+c.answer).className='choice prv';
+  document.getElementById('cls-card').className='card '+(ok?'fok':'fng');
+  if(!ok&&!c._rev)reviewQ.push({...c,_rev:true,_ins:idx+2+Math.floor(Math.random()*2)});
+  if(!ok&&prevStreak>=2)showSBB(c.answer);
+  if(!ok)document.getElementById('log-wrap').className='log-wrap show';
+  showFB(ok,c,'classify');
+}
+
+function renderGap(c){
+  document.getElementById('md-gap').style.display='block';
+  setChip('gap-diff',c.difficulty,c._rev);
+  document.getElementById('gap-n').textContent=(idx+1)+' of '+cards.length;
+  document.getElementById('gap-card').className='card';
+  const g=c.gap||makeGap(c.text);
+  if(!g){renderCls(c);return;}
+  document.getElementById('gap-sent').innerHTML=escH(g.before)+'<span class="gb" id="gb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'+escH(g.after);
+  const cont=document.getElementById('gap-opts');cont.innerHTML='';
+  shuffle([...g.options]).forEach(opt=>{
+    const b=document.createElement('button');b.className='gopt';b.textContent=opt;
+    b.onclick=()=>pickGap(opt,g.correct,c);cont.appendChild(b);
+  });
+}
+
+function pickGap(chosen,correct,c){
+  const ok=chosen===correct;
+  if(ok){score++;streak++;if(streak>bestStreak)bestStreak=streak;}else streak=0;
+  results.push({text:c.text,answer:c.answer,correct:ok,type:'gap',module:c.module||sessMods[0]});
+  document.querySelectorAll('.gopt').forEach(b=>{b.disabled=true;if(b.textContent===chosen)b.className='gopt '+(ok?'gok':'gng');else if(b.textContent===correct)b.className='gopt grv';});
+  const gb=document.getElementById('gb');gb.textContent=correct;gb.className='gb '+(ok?'gok':'gng');
+  if(!ok)setTimeout(()=>{gb.className='gb grv';},300);
+  document.getElementById('gap-card').className='card '+(ok?'fok':'fng');
+  if(!ok)document.getElementById('log-wrap').className='log-wrap show';
+  showFB(ok,c,'gap');
+}
+
+function renderCrit(c){
+  document.getElementById('md-crit').style.display='block';
+  document.getElementById('crit-n').textContent=(idx+1)+' of '+cards.length;
+  document.getElementById('crit-prob-text').textContent=c.problem;
+  selStep=null;selET=null;
+  const stepsDiv=document.getElementById('crit-steps');
+  const sentences=(c.flawed||'').match(/[^.!?]+[.!?]+/g)||[c.flawed||''];
+  stepsDiv.innerHTML=sentences.map((s,si)=>`<div class="ws-step" id="ws${si}" onclick="pickStep(${si},${c.failing},'${c.id}')"><span class="snum">${si+1}</span><span class="stxt">${escH(s.trim())}</span></div>`).join('');
+  stepsDiv._c=c;
+  document.getElementById('crit-et-row').style.display='none';
+}
+
+function pickStep(si,failing,cid){
+  if(selStep!==null)return;selStep=si;
+  const stepsDiv=document.getElementById('crit-steps');
+  const c=stepsDiv._c;
+  const ok=si===failing;
+  document.getElementById(`ws${si}`).classList.add(ok?'sok':'sng');
+  if(!ok&&document.getElementById(`ws${failing}`))document.getElementById(`ws${failing}`).classList.add('sok');
+  if(ok){
+    document.getElementById('crit-et-row').style.display='block';
+    const eb=document.getElementById('crit-et-btns');
+    eb.innerHTML=ERROR_TYPES.map(et=>`<button class="etbtn" onclick="pickET('${escH(et)}',this,'${cid}')">${escH(et)}</button>`).join('');
+    const fb=document.getElementById('fb');fb.className='fb show ok';
+    fb.innerHTML=`<div class="fb-hd">✓ Correct step</div><div>Now name the error type.</div>`;
+  }else{
+    if(streak>=2){prevStreak=streak;streak=0;showSBB('critique');}
+    results.push({text:c.problem.slice(0,80),answer:'critique',correct:false,type:'critique',module:c.module,conf:null});
+    const fb=document.getElementById('fb');fb.className='fb show ng';
+    fb.innerHTML=`<div class="fb-hd">✗ Step ${si+1} is correct — error is at Step ${failing+1}</div><div>${escH(c.critique)}</div><div class="fb-trap"><strong>Correct answer:</strong> ${escH(c.correct)}</div>`;
+    document.getElementById('log-wrap').className='log-wrap show';
+    document.getElementById('next-btn').className='next-btn show';
+    updateStreak();
+  }
+}
+
+function pickET(et,btn,cid){
+  if(selET)return;selET=et;
+  const stepsDiv=document.getElementById('crit-steps');const c=stepsDiv._c;
+  const ok=c.error_types.some(t=>et.toLowerCase().includes(t.toLowerCase().split(' ')[0])||t.toLowerCase().includes(et.toLowerCase().split(' ')[0]));
+  document.querySelectorAll('.etbtn').forEach(b=>b.disabled=true);btn.classList.add('sel');
+  if(ok){score++;streak++;if(streak>bestStreak)bestStreak=streak;}else{if(streak>=2){prevStreak=streak;}streak=0;}
+  results.push({text:c.problem.slice(0,80),answer:'critique',correct:ok,type:'critique',module:c.module,conf:null});
+  const fb=document.getElementById('fb');fb.className='fb show '+(ok?'ok':'ng');
+  fb.innerHTML=`<div class="fb-hd">${ok?'✓ Correct error type':'✗ Not quite'}</div><div>Error type${c.error_types.length>1?'s':''}: <strong>${c.error_types.join(', ')}</strong>. ${escH(c.critique)}</div><div class="fb-trap"><strong>Correct answer:</strong> ${escH(c.correct)}</div>`;
+  if(!ok){showSBB('critique');document.getElementById('log-wrap').className='log-wrap show';}
+  document.getElementById('next-btn').className='next-btn show';
+  updateStreak();
+}
+
+function showFB(ok,c,type){
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(ok?'ok':'ng');
+  const wn=ok?'':'Correct: <strong>'+c.answer.toUpperCase()+'</strong>. ';
+  const trap=c.trap?`<div class="fb-trap"><strong>Trap:</strong> ${escH(c.trap)}</div>`:'';
+  const conf=(type==='classify'&&!ok&&curConf==='confident')?'<div class="fb-conf show">You felt confident — flag this in your error log.</div>':'';
+  fb.innerHTML=`<div class="fb-hd">${ok?'✓ Correct':'✗ Not quite'}</div><div>${wn}${escH(c.explanation||'')}</div>${trap}${conf}`;
+  document.getElementById('gscore').textContent=score;
+  document.getElementById('next-btn').className='next-btn show';
+  updateStreak();
+}
+
+function showSBB(cat){
+  const m={what:["Definitions decay fastest — review the WHAT face of this concept tonight.","The 'what' often feels obvious until you have to say it precisely."],why:["The 'why' is usually the last face to solidify — it requires understanding, not just recall.","Missing the reason means the mechanism will keep slipping."],how:["Convention cards are where streaks die — the procedure was right but the convention wasn't stated.","One missed sign or period cascades through every step."],critique:["Grading errors are the most differentiating L3 skill. Log exactly what you assumed.","The assessors separate candidates here — note the specific convention you missed."]};
+  const arr=m[cat]||m.how;
+  const el=document.getElementById('sbb');
+  el.innerHTML=`<div class="sbb-hd">💭 Note</div>${arr[Math.floor(Math.random()*arr.length)]}`;el.className='sbb show';
+}
+
+function setChip(id,d,rev){
+  const el=document.getElementById(id);
+  el.className='dchip '+(rev?'dr':d==='easy'?'de':d==='hard'?'dh2':'dm');
+  el.textContent=rev?'Review':(d?d.charAt(0).toUpperCase()+d.slice(1):'Medium');
+}
+
+function updateStreak(){
+  const sb=document.getElementById('sbadge');
+  if(streak>=2){sb.classList.add('show');document.getElementById('snum').textContent=streak;}else sb.classList.remove('show');
+}
+
+function saveLog(){
+  const text=document.getElementById('log-ta').value.trim();if(!text)return;
+  const c=cards[idx];
+  errorLog.push({day:curDay,mode:curMode,module:c?.module||sessMods[0],text,ts:Date.now()});
+  save();document.getElementById('log-wrap').className='log-wrap';
+  const btn=document.querySelector('.log-save');btn.textContent='Saved ✓';
+  setTimeout(()=>btn.textContent='Save to error log',1200);
+}
+
+function advance(){
+  const due=reviewQ.find(r=>r._ins===idx&&!r._used);
+  if(due){due._used=true;cards.splice(idx+1,0,due);document.getElementById('gof').textContent=cards.length;}
+  idx++;if(idx>=cards.length)showResults();else renderCard();
+}
+
+/* ── RESULTS ── */
+function computeMastery(){
+  const t={what:{c:0,n:0},why:{c:0,n:0},how:{c:0,n:0}};
+  results.filter(r=>r.type==='classify').forEach(r=>{if(!t[r.answer])return;t[r.answer].n++;if(r.correct)t[r.answer].c++;});
+  const pct=k=>t[k].n?Math.round(t[k].c/t[k].n*100):50;
+  return{what:pct('what'),why:pct('why'),how:pct('how')};
+}
+function ap(vx,vy,cx,cy,f){return{x:cx+(vx-cx)*f,y:cy+(vy-cy)*f};}
+
+function showResults(){
+  show('s-results');
+  const total=cards.length,pct=Math.round(score/total*100);
+  const circ=2*Math.PI*43,off=circ-pct/100*circ;
+  setTimeout(()=>{const fg=document.getElementById('ring-fg');fg.style.strokeDasharray=circ;fg.style.strokeDashoffset=off;},80);
+  document.getElementById('rnum').textContent=score+'/'+total;
+  document.getElementById('rpct').textContent=pct+'%';
+  const msgs=['Keep drilling — the error log is your map.','Pattern recognition is building — keep going.','Solid session. Review misses tonight.','Strong — you understand the traps.',`Clean sweep on ${DAY_CFG[curDay-1].em}.`];
+  document.getElementById('rtitle').textContent=msgs[pct<40?0:pct<60?1:pct<80?2:pct<100?3:4];
+  document.getElementById('rsub').textContent=`Day ${curDay} · ${modeName(curMode)} · ${pct}%`;
+  document.getElementById('rstreak').innerHTML=bestStreak>=3?`Best streak: <span>${bestStreak} in a row</span>`:'';
+  const m=computeMastery();
+  const cx=95,cy=91,vW={x:95,y:16},vY={x:178,y:146},vH={x:12,y:146};
+  const pW=ap(vW.x,vW.y,cx,cy,Math.max(m.what,8)/100),pY=ap(vY.x,vY.y,cx,cy,Math.max(m.why,8)/100),pH=ap(vH.x,vH.y,cx,cy,Math.max(m.how,8)/100);
+  setTimeout(()=>{
+    document.getElementById('tfill').setAttribute('points',`${pW.x},${pW.y} ${pY.x},${pY.y} ${pH.x},${pH.y}`);
+    document.getElementById('tp-what').textContent=m.what+'%';document.getElementById('tp-why').textContent=m.why+'%';document.getElementById('tp-how').textContent=m.how+'%';
+  },150);
+  if(!dayProgress[curDay])dayProgress[curDay]={};
+  dayProgress[curDay][curMode]=Math.max(dayProgress[curDay][curMode]||0,pct);
+  const dp=Math.round(Object.values(dayProgress[curDay]).reduce((a,b)=>a+b,0)/4);
+  const dpel=document.getElementById(`dp${curDay}`);if(dpel)dpel.style.width=dp+'%';
+  save();
+  document.getElementById('breakdown').innerHTML=results.map(r=>`
+    <div class="bdr">
+      <div class="bdic ${r.correct?'bdok':'bdng'}">${r.correct?'✓':'✗'}</div>
+      <div class="bdtx">${(r.text||'').length>68?(r.text||'').slice(0,68)+'…':escH(r.text||'')}<div class="bdsb">${r.type}${r.rev?' · review':''}</div></div>
+      <span class="bdtag ${r.type==='critique'?'tcrit':r.answer==='what'?'twhat':r.answer==='why'?'twhy':'thow'}">${r.type==='critique'?'CRIT':(r.answer||'').toUpperCase()}</span>
+    </div>`).join('');
+}
+
+function replayMode(){startMode(curMode);}
+
+/* ── HELPERS ── */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function escH(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+function showTaxonomy(){document.getElementById('tax-ov').classList.add('show');}
+function hideTaxonomy(){document.getElementById('tax-ov').classList.remove('show');}
+
+/* INIT */
+showDayHome();
+Object.entries(dayProgress).forEach(([d,modes])=>{
+  const dp=Math.round(Object.values(modes).reduce((a,b)=>a+b,0)/4);
+  const el=document.getElementById(`dp${d}`);if(el)el.style.width=dp+'%';
+});
+</script>
+</body>
+</html>
