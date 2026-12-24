@@ -632,7 +632,7 @@ async function startMode(mode){
 
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
       headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:3000,messages:[{role:'user',content:
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:3000,messages:[{role:'user',content:
         `You are an xAI Finance Expert exam prep engine. Generate exactly 8 WHAT/WHY/HOW cards covering: ${concepts}
 
 Each card is a concise statement (max 20 words) that is unambiguously WHAT, WHY, or HOW.
