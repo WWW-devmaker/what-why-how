@@ -92,6 +92,14 @@ main{width:100%;max-width:680px;padding:48px 24px 80px;position:relative;z-index
 .topic-anchor{display:flex;align-items:center;gap:14px;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:18px 22px;margin-bottom:20px;animation:fadeUp .4s ease}
 .anchor-icon{font-size:34px;line-height:1;flex-shrink:0}
 .anchor-text{font-size:13px;color:var(--muted);font-weight:300;line-height:1.6}
+.anchor-art{display:none}
+.topic-anchor.has-art{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.topic-anchor.has-art .anchor-icon{display:none}
+.topic-anchor.has-art .anchor-art{display:block;border:0;padding:0;background:none;cursor:pointer}
+.topic-anchor.has-art .anchor-text{padding:10px 18px 12px}
+.anchor-art:focus-visible{outline:2px solid var(--why);outline-offset:-2px}
+.anchor-art canvas{display:block;width:100%;aspect-ratio:5/2;image-rendering:pixelated}
+@media(min-width:600px){.topic-anchor.has-art{flex-direction:row;align-items:center}.topic-anchor.has-art .anchor-art{flex:0 0 300px}}
 .anchor-text strong{color:var(--text);font-weight:500}
 
 /* CONFIDENCE PROMPT */
@@ -313,6 +321,7 @@ footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:14px;fon
     <div class="progress-track"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
 
     <div class="topic-anchor" id="topic-anchor" style="display:none">
+      <button class="anchor-art" id="anchor-art" aria-label="Replay the animation"><canvas id="art-canvas" width="85" height="34"></canvas></button>
       <span class="anchor-icon" id="anchor-icon">💡</span>
       <span class="anchor-text" id="anchor-text"></span>
     </div>
@@ -449,6 +458,106 @@ const FALLBACK={
     {text:"It can work against borrowers when debt compounds, making unpaid loans balloon rapidly.",answer:"why",difficulty:"medium",explanation:"Why — understanding the downside explains why carrying debt is discouraged.",gap:{before:"It can work against",blank:"borrowers",after:" when debt compounds, making unpaid loans balloon.",options:["borrowers","savers","investors","banks"],correct:"borrowers"}},
     {text:"A financial instrument that automatically reinvests earnings rather than distributing them.",answer:"what",difficulty:"hard",explanation:"What — this describes the nature of accumulation-style compounding instruments.",gap:{before:"A financial instrument that automatically",blank:"reinvests",after:" earnings rather than distributing them.",options:["reinvests","compounds","holds","grows"],correct:"reinvests"}},
     {text:"Reinvesting dividends creates a compounding effect on equity returns over time.",answer:"how",difficulty:"hard",explanation:"How — dividend reinvestment is the specific method of applying compounding to equities.",gap:{before:"Reinvesting",blank:"dividends",after:" creates a compounding effect on equity returns over time.",options:["dividends","profits","interest","gains"],correct:"dividends"}},
+  ],
+  "The stock market":[
+    {text:"A stock is a small share of ownership in a company.",answer:"what",difficulty:"easy",explanation:"What — this defines a stock: owning one makes you a part-owner.",gap:{before:"A stock is a small share of",blank:"ownership",after:" in a company.",options:["ownership", "debt", "advice", "insurance"],correct:"ownership"}},
+    {text:"When more people want to buy a stock than sell it, its price rises.",answer:"how",difficulty:"easy",explanation:"How — this is the mechanism that moves prices up and down.",gap:{before:"When more people want to buy a stock than sell it, its price",blank:"rises",after:".",options:["rises", "falls", "freezes", "resets"],correct:"rises"}},
+    {text:"Companies sell shares to raise money for growing the business.",answer:"why",difficulty:"easy",explanation:"Why — raising money is the reason a company joins the market.",gap:{before:"Companies sell shares to raise",blank:"money",after:" for growing the business.",options:["money", "taxes", "votes", "prices"],correct:"money"}},
+    {text:"A stock index, such as the S&P 500, tracks the combined performance of a group of companies.",answer:"what",difficulty:"medium",explanation:"What — this says what kind of thing an index is.",gap:{before:"A stock",blank:"index",after:", such as the S&P 500, tracks the combined performance of a group of companies.",options:["index", "broker", "dividend", "bond"],correct:"index"}},
+    {text:"A trade happens when a buyer's offer and a seller's asking price match.",answer:"how",difficulty:"medium",explanation:"How — this describes the step that completes a trade.",gap:{before:"A trade happens when a buyer's offer and a seller's asking price",blank:"match",after:".",options:["match", "expire", "double", "split"],correct:"match"}},
+    {text:"Investors spread money across many companies so that one failure does not sink everything.",answer:"why",difficulty:"medium",explanation:"Why — avoiding one big loss is the reason for spreading money out.",gap:{before:"Investors spread money across many companies so that one",blank:"failure",after:" does not sink everything.",options:["failure", "dividend", "broker", "forecast"],correct:"failure"}},
+    {text:"A dividend is a share of a company's profit paid out to its shareholders.",answer:"what",difficulty:"hard",explanation:"What — this defines the word dividend.",gap:{before:"A",blank:"dividend",after:" is a share of a company's profit paid out to its shareholders.",options:["dividend", "commission", "premium", "deposit"],correct:"dividend"}},
+    {text:"A market maker keeps trading smooth by constantly offering to both buy and sell.",answer:"how",difficulty:"hard",explanation:"How — constantly offering both sides is the method that keeps trades flowing.",gap:{before:"A market",blank:"maker",after:" keeps trading smooth by constantly offering to both buy and sell.",options:["maker", "analyst", "regulator", "investor"],correct:"maker"}},
+  ],
+  "Machine learning":[
+    {text:"Machine learning is a way for computers to learn patterns from data.",answer:"what",difficulty:"easy",explanation:"What — this is the basic definition.",gap:{before:"Machine learning is a way for computers to learn patterns from",blank:"data",after:".",options:["data", "hardware", "passwords", "batteries"],correct:"data"}},
+    {text:"The system makes a guess, checks its error, and adjusts itself to do better next time.",answer:"how",difficulty:"easy",explanation:"How — guess, check, adjust: these are the steps of learning.",gap:{before:"The system makes a guess, checks its",blank:"error",after:", and adjusts itself to do better next time.",options:["error", "battery", "password", "speed"],correct:"error"}},
+    {text:"It is useful when the rules are too complicated for a person to write by hand.",answer:"why",difficulty:"easy",explanation:"Why — this gives the reason to use it instead of ordinary code.",gap:{before:"It is useful when the",blank:"rules",after:" are too complicated for a person to write by hand.",options:["rules", "results", "prices", "screens"],correct:"rules"}},
+    {text:"A model is the trained program that turns new inputs into predictions.",answer:"what",difficulty:"medium",explanation:"What — this defines the thing that training produces.",gap:{before:"A",blank:"model",after:" is the trained program that turns new inputs into predictions.",options:["model", "dataset", "sensor", "label"],correct:"model"}},
+    {text:"Engineers test the system on unseen examples to check it has really learned.",answer:"how",difficulty:"medium",explanation:"How — this is the method used to test it fairly.",gap:{before:"Engineers test the system on",blank:"unseen",after:" examples to check it has really learned.",options:["unseen", "old", "copied", "deleted"],correct:"unseen"}},
+    {text:"Biased training data is a problem because the system repeats the bias it was shown.",answer:"why",difficulty:"medium",explanation:"Why — the word because introduces the reason bias matters.",gap:{before:"Biased training data is a problem because the system",blank:"repeats",after:" the bias it was shown.",options:["repeats", "forgets", "removes", "ignores"],correct:"repeats"}},
+    {text:"Overfitting is when a system memorizes its training examples but does badly on new ones.",answer:"what",difficulty:"hard",explanation:"What — this names and defines a common problem.",gap:{before:"",blank:"Overfitting",after:" is when a system memorizes its training examples but does badly on new ones.",options:["Overfitting", "Labeling", "Sampling", "Clustering"],correct:"Overfitting"}},
+    {text:"In supervised learning, each training example comes with a label giving the correct answer.",answer:"how",difficulty:"hard",explanation:"How — this describes the way supervised training works.",gap:{before:"In supervised learning, each training example comes with a",blank:"label",after:" giving the correct answer.",options:["label", "reward", "password", "warning"],correct:"label"}},
+  ],
+  "Evolution":[
+    {text:"Evolution is the change in the inherited traits of a population over many generations.",answer:"what",difficulty:"easy",explanation:"What — this is the core definition of evolution.",gap:{before:"Evolution is the change in the inherited",blank:"traits",after:" of a population over many generations.",options:["traits", "memories", "injuries", "names"],correct:"traits"}},
+    {text:"Individuals with helpful traits tend to survive and have more offspring.",answer:"how",difficulty:"easy",explanation:"How — this is natural selection, the process that drives change.",gap:{before:"Individuals with helpful traits tend to survive and have more",blank:"offspring",after:".",options:["offspring", "mutations", "fossils", "enemies"],correct:"offspring"}},
+    {text:"It is important because it explains the huge variety of life on Earth.",answer:"why",difficulty:"easy",explanation:"Why — explaining life's variety is the reason the idea matters.",gap:{before:"It is important because it explains the huge",blank:"variety",after:" of life on Earth.",options:["variety", "weight", "gravity", "weather"],correct:"variety"}},
+    {text:"An adaptation is an inherited trait that helps a living thing survive or reproduce.",answer:"what",difficulty:"medium",explanation:"What — this defines the word adaptation.",gap:{before:"An",blank:"adaptation",after:" is an inherited trait that helps a living thing survive or reproduce.",options:["adaptation", "extinction", "infection", "ecosystem"],correct:"adaptation"}},
+    {text:"Random mutations in DNA create new traits that can be passed on.",answer:"how",difficulty:"medium",explanation:"How — this is the mechanism that supplies new traits.",gap:{before:"Random",blank:"mutations",after:" in DNA create new traits that can be passed on.",options:["mutations", "fossils", "habitats", "predators"],correct:"mutations"}},
+    {text:"Some infections become hard to treat because the resistant bacteria survive antibiotics and multiply.",answer:"why",difficulty:"medium",explanation:"Why — this gives the reason antibiotics can stop working.",gap:{before:"Some infections become hard to treat because the",blank:"resistant",after:" bacteria survive antibiotics and multiply.",options:["resistant", "weakest", "largest", "oldest"],correct:"resistant"}},
+    {text:"A common ancestor is a species from which two or more later species descended.",answer:"what",difficulty:"hard",explanation:"What — this defines a term used in every family tree of life.",gap:{before:"A common",blank:"ancestor",after:" is a species from which two or more later species descended.",options:["ancestor", "predator", "habitat", "fossil"],correct:"ancestor"}},
+    {text:"Groups of one species kept isolated for a long time can change until they no longer interbreed.",answer:"how",difficulty:"hard",explanation:"How — this describes the process that forms new species.",gap:{before:"Groups of one species kept",blank:"isolated",after:" for a long time can change until they no longer interbreed.",options:["isolated", "fed", "counted", "observed"],correct:"isolated"}},
+  ],
+  "Supply and demand":[
+    {text:"Demand is the amount of a product people are willing and able to buy.",answer:"what",difficulty:"easy",explanation:"What — this defines demand.",gap:{before:"Demand is the amount of a product people are willing and able to",blank:"buy",after:".",options:["buy", "sell", "make", "store"],correct:"buy"}},
+    {text:"When the price of a product goes up, people usually buy less of it.",answer:"how",difficulty:"easy",explanation:"How — this describes the way price changes behavior.",gap:{before:"When the price of a product goes up, people usually buy",blank:"less",after:" of it.",options:["less", "more", "most", "all"],correct:"less"}},
+    {text:"Umbrella sellers can charge more on rainy days because demand goes up.",answer:"why",difficulty:"easy",explanation:"Why — rising demand is the reason for the higher price.",gap:{before:"Umbrella sellers can charge more on rainy days because",blank:"demand",after:" goes up.",options:["demand", "supply", "weight", "quality"],correct:"demand"}},
+    {text:"The equilibrium price is the point where buyers want exactly as much as sellers offer.",answer:"what",difficulty:"medium",explanation:"What — this defines the balance point.",gap:{before:"The",blank:"equilibrium",after:" price is the point where buyers want exactly as much as sellers offer.",options:["equilibrium", "discount", "maximum", "starting"],correct:"equilibrium"}},
+    {text:"During a shortage, buyers compete for the few items left and push the price up.",answer:"how",difficulty:"medium",explanation:"How — competing buyers are the mechanism that lifts the price.",gap:{before:"During a",blank:"shortage",after:", buyers compete for the few items left and push the price up.",options:["shortage", "surplus", "discount", "delivery"],correct:"shortage"}},
+    {text:"Stores cut prices on extra stock because a surplus is hard to sell at the old price.",answer:"why",difficulty:"medium",explanation:"Why — the surplus is the reason prices get cut.",gap:{before:"Stores cut prices on extra stock because a",blank:"surplus",after:" is hard to sell at the old price.",options:["surplus", "shortage", "profit", "queue"],correct:"surplus"}},
+    {text:"Price elasticity is a measure of the change in demand when the price changes.",answer:"what",difficulty:"hard",explanation:"What — this defines a measurement.",gap:{before:"Price",blank:"elasticity",after:" is a measure of the change in demand when the price changes.",options:["elasticity", "inflation", "scarcity", "revenue"],correct:"elasticity"}},
+    {text:"A price limit set below the balance point creates a shortage: buyers want more than sellers offer.",answer:"how",difficulty:"hard",explanation:"How — this traces the steps from a price limit to empty shelves.",gap:{before:"A price limit set below the balance point creates a",blank:"shortage",after:": buyers want more than sellers offer.",options:["shortage", "surplus", "profit", "refund"],correct:"shortage"}},
+  ],
+  "The immune system":[
+    {text:"The immune system is the body's defense against germs.",answer:"what",difficulty:"easy",explanation:"What — this says what the immune system is.",gap:{before:"The immune system is the body's",blank:"defense",after:" against germs.",options:["defense", "fuel", "skeleton", "clock"],correct:"defense"}},
+    {text:"White blood cells find and destroy germs that get into the body.",answer:"how",difficulty:"easy",explanation:"How — this describes the way the body fights back.",gap:{before:"White blood cells find and",blank:"destroy",after:" germs that get into the body.",options:["destroy", "feed", "copy", "warm"],correct:"destroy"}},
+    {text:"Most people catch chickenpox only once because the body remembers the germ.",answer:"why",difficulty:"easy",explanation:"Why — the body's memory is the reason it rarely comes back.",gap:{before:"Most people catch chickenpox only once because the body",blank:"remembers",after:" the germ.",options:["remembers", "forgets", "ignores", "needs"],correct:"remembers"}},
+    {text:"An antibody is a protein that sticks to one specific invader.",answer:"what",difficulty:"medium",explanation:"What — this defines an antibody.",gap:{before:"An",blank:"antibody",after:" is a protein that sticks to one specific invader.",options:["antibody", "allergy", "antibiotic", "artery"],correct:"antibody"}},
+    {text:"A vaccine trains the body by showing it a harmless piece or version of a germ.",answer:"how",difficulty:"medium",explanation:"How — this describes the method a vaccine uses.",gap:{before:"A vaccine trains the body by showing it a",blank:"harmless",after:" piece or version of a germ.",options:["harmless", "stronger", "larger", "frozen"],correct:"harmless"}},
+    {text:"A fever can help because many germs multiply more slowly in a hotter body.",answer:"why",difficulty:"medium",explanation:"Why — slowing germs is the reason a fever can be useful.",gap:{before:"A fever can help because many germs multiply more",blank:"slowly",after:" in a hotter body.",options:["slowly", "quickly", "safely", "widely"],correct:"slowly"}},
+    {text:"An autoimmune disease is one in which the body attacks its own healthy cells.",answer:"what",difficulty:"hard",explanation:"What — this defines a type of disease.",gap:{before:"An",blank:"autoimmune",after:" disease is one in which the body attacks its own healthy cells.",options:["autoimmune", "infectious", "inherited", "airborne"],correct:"autoimmune"}},
+    {text:"Memory cells stay in the body after an infection and respond faster if the germ returns.",answer:"how",difficulty:"hard",explanation:"How — this is the mechanism behind lasting protection.",gap:{before:"",blank:"Memory",after:" cells stay in the body after an infection and respond faster if the germ returns.",options:["Memory", "Red", "Skin", "Nerve"],correct:"Memory"}},
+  ],
+  "Cryptocurrency":[
+    {text:"Cryptocurrency is digital money that can be sent without a bank in the middle.",answer:"what",difficulty:"easy",explanation:"What — this is the basic definition.",gap:{before:"Cryptocurrency is",blank:"digital",after:" money that can be sent without a bank in the middle.",options:["digital", "paper", "foreign", "borrowed"],correct:"digital"}},
+    {text:"New transactions are grouped together and added to the chain as a block.",answer:"how",difficulty:"easy",explanation:"How — this is a step in the way payments get recorded.",gap:{before:"New transactions are grouped together and added to the chain as a",blank:"block",after:".",options:["block", "coin", "wallet", "password"],correct:"block"}},
+    {text:"The record is hard to fake because thousands of computers each keep a copy.",answer:"why",difficulty:"easy",explanation:"Why — all those copies are the reason cheating gets noticed.",gap:{before:"The record is hard to fake because thousands of computers each keep a",blank:"copy",after:".",options:["copy", "coin", "secret", "receipt"],correct:"copy"}},
+    {text:"A blockchain is a shared record of transactions kept on many computers.",answer:"what",difficulty:"medium",explanation:"What — this defines the technology underneath.",gap:{before:"A",blank:"blockchain",after:" is a shared record of transactions kept on many computers.",options:["blockchain", "spreadsheet", "password", "barcode"],correct:"blockchain"}},
+    {text:"Owners approve a payment by signing it with their private key.",answer:"how",difficulty:"medium",explanation:"How — signing with a key is the method for approving payments.",gap:{before:"Owners approve a payment by signing it with their private",blank:"key",after:".",options:["key", "bank", "coin", "block"],correct:"key"}},
+    {text:"Bitcoin's price can swing sharply because its supply cannot grow to meet a jump in demand.",answer:"why",difficulty:"medium",explanation:"Why — a limited supply is one reason for the big swings.",gap:{before:"Bitcoin's price can swing sharply because its",blank:"supply",after:" cannot grow to meet a jump in demand.",options:["supply", "speed", "weight", "password"],correct:"supply"}},
+    {text:"A crypto wallet is a tool that stores the keys needed to spend coins.",answer:"what",difficulty:"hard",explanation:"What — this defines a wallet. It holds keys, not the coins themselves.",gap:{before:"A crypto",blank:"wallet",after:" is a tool that stores the keys needed to spend coins.",options:["wallet", "miner", "block", "token"],correct:"wallet"}},
+    {text:"In Bitcoin, miners compete to solve a puzzle, and the winner adds the next block.",answer:"how",difficulty:"hard",explanation:"How — this describes the process called proof of work.",gap:{before:"In Bitcoin,",blank:"miners",after:" compete to solve a puzzle, and the winner adds the next block.",options:["miners", "banks", "shoppers", "regulators"],correct:"miners"}},
+  ],
+  "Climate change":[
+    {text:"Climate change is a long-term shift in Earth's temperatures and weather patterns.",answer:"what",difficulty:"easy",explanation:"What — this is the basic definition.",gap:{before:"Climate change is a long-term shift in Earth's",blank:"temperatures",after:" and weather patterns.",options:["temperatures", "continents", "borders", "moons"],correct:"temperatures"}},
+    {text:"Greenhouse gases trap heat that would otherwise escape into space.",answer:"how",difficulty:"easy",explanation:"How — trapping heat is the mechanism behind the warming.",gap:{before:"Greenhouse gases trap",blank:"heat",after:" that would otherwise escape into space.",options:["heat", "rain", "sound", "dust"],correct:"heat"}},
+    {text:"Cutting emissions matters because less trapped heat means slower warming.",answer:"why",difficulty:"easy",explanation:"Why — slower warming is the reason to cut emissions.",gap:{before:"Cutting emissions matters because less trapped heat means slower",blank:"warming",after:".",options:["warming", "cooling", "erosion", "gravity"],correct:"warming"}},
+    {text:"A carbon footprint is the total greenhouse gas a person or activity causes.",answer:"what",difficulty:"medium",explanation:"What — this defines a way of measuring impact.",gap:{before:"A carbon",blank:"footprint",after:" is the total greenhouse gas a person or activity causes.",options:["footprint", "shadow", "fossil", "forest"],correct:"footprint"}},
+    {text:"Burning coal, oil and gas releases carbon dioxide into the air.",answer:"how",difficulty:"medium",explanation:"How — this is the main process adding greenhouse gas.",gap:{before:"Burning coal, oil and gas releases",blank:"carbon dioxide",after:" into the air.",options:["carbon dioxide", "oxygen", "helium", "chlorine"],correct:"carbon dioxide"}},
+    {text:"Sea levels are rising because land ice is melting and warmer water expands.",answer:"why",difficulty:"medium",explanation:"Why — melting and expanding are the two main reasons seas rise.",gap:{before:"Sea levels are rising because land ice is melting and warmer water",blank:"expands",after:".",options:["expands", "shrinks", "freezes", "hardens"],correct:"expands"}},
+    {text:"Net zero is the point where greenhouse gas added to the air equals the amount removed.",answer:"what",difficulty:"hard",explanation:"What — this defines a common climate goal.",gap:{before:"",blank:"Net zero",after:" is the point where greenhouse gas added to the air equals the amount removed.",options:["Net zero", "Dew point", "Sea level", "Peak heat"],correct:"Net zero"}},
+    {text:"Melting sea ice uncovers dark ocean, which absorbs more sunlight and speeds up warming.",answer:"how",difficulty:"hard",explanation:"How — this describes a loop in which warming causes more warming.",gap:{before:"Melting sea ice uncovers dark ocean, which",blank:"absorbs",after:" more sunlight and speeds up warming.",options:["absorbs", "reflects", "blocks", "scatters"],correct:"absorbs"}},
+  ],
+  "Democracy":[
+    {text:"Democracy is a system of government in which power comes from the people.",answer:"what",difficulty:"easy",explanation:"What — this is the basic definition.",gap:{before:"Democracy is a system of government in which power comes from the",blank:"people",after:".",options:["people", "army", "king", "banks"],correct:"people"}},
+    {text:"Citizens choose their leaders by voting in elections.",answer:"how",difficulty:"easy",explanation:"How — voting is the method that turns choices into leaders.",gap:{before:"Citizens choose their leaders by",blank:"voting",after:" in elections.",options:["voting", "bidding", "paying", "guessing"],correct:"voting"}},
+    {text:"Regular elections matter because they let people replace leaders who do a poor job.",answer:"why",difficulty:"easy",explanation:"Why — being able to change leaders is the reason to hold them often.",gap:{before:"Regular elections matter because they let people",blank:"replace",after:" leaders who do a poor job.",options:["replace", "crown", "copy", "ignore"],correct:"replace"}},
+    {text:"A constitution is the set of basic rules a government must follow.",answer:"what",difficulty:"medium",explanation:"What — this defines a constitution.",gap:{before:"A",blank:"constitution",after:" is the set of basic rules a government must follow.",options:["constitution", "campaign", "ballot", "parliament"],correct:"constitution"}},
+    {text:"In a representative democracy, voters elect officials to make laws for them.",answer:"how",difficulty:"medium",explanation:"How — this describes the way everyday decisions get made.",gap:{before:"In a representative democracy, voters elect",blank:"officials",after:" to make laws for them.",options:["officials", "soldiers", "reporters", "shoppers"],correct:"officials"}},
+    {text:"A free press is important because voters need reliable information to choose well.",answer:"why",difficulty:"medium",explanation:"Why — informed voters are the reason a free press matters.",gap:{before:"A free press is important because voters need reliable",blank:"information",after:" to choose well.",options:["information", "entertainment", "discounts", "transport"],correct:"information"}},
+    {text:"Separation of powers is the splitting of government into branches that limit one another.",answer:"what",difficulty:"hard",explanation:"What — this defines a principle of government.",gap:{before:"",blank:"Separation",after:" of powers is the splitting of government into branches that limit one another.",options:["Separation", "Transfer", "Abuse", "Sale"],correct:"Separation"}},
+    {text:"In many democracies, courts can overturn laws that break the constitution.",answer:"how",difficulty:"hard",explanation:"How — this is one way a branch keeps another in check.",gap:{before:"In many democracies, courts can",blank:"overturn",after:" laws that break the constitution.",options:["overturn", "write", "fund", "advertise"],correct:"overturn"}},
+  ],
+  "Inflation":[
+    {text:"Inflation is a general rise in prices over time.",answer:"what",difficulty:"easy",explanation:"What — this is the basic definition.",gap:{before:"Inflation is a general rise in",blank:"prices",after:" over time.",options:["prices", "jobs", "taxes", "savings"],correct:"prices"}},
+    {text:"As prices rise, each dollar buys less than it did before.",answer:"how",difficulty:"easy",explanation:"How — this describes the way inflation shrinks your money's value.",gap:{before:"As prices rise, each dollar buys",blank:"less",after:" than it did before.",options:["less", "more", "faster", "better"],correct:"less"}},
+    {text:"People on fixed incomes are hit hard because their pay does not rise with prices.",answer:"why",difficulty:"easy",explanation:"Why — unchanged pay is the reason they feel it most.",gap:{before:"People on fixed incomes are hit hard because their",blank:"pay",after:" does not rise with prices.",options:["pay", "rent", "taste", "address"],correct:"pay"}},
+    {text:"Purchasing power is the amount of goods and services your money can buy.",answer:"what",difficulty:"medium",explanation:"What — this defines a key term.",gap:{before:"Purchasing",blank:"power",after:" is the amount of goods and services your money can buy.",options:["power", "speed", "tax", "season"],correct:"power"}},
+    {text:"Central banks slow it by raising interest rates, which makes borrowing more expensive.",answer:"how",difficulty:"medium",explanation:"How — raising rates is the method used to cool prices.",gap:{before:"Central banks slow it by raising interest",blank:"rates",after:", which makes borrowing more expensive.",options:["rates", "coins", "wages", "taxes"],correct:"rates"}},
+    {text:"Many shops raise prices because their own costs, such as fuel and rent, have gone up.",answer:"why",difficulty:"medium",explanation:"Why — higher costs are the reason behind the new price tags.",gap:{before:"Many shops raise prices because their own",blank:"costs",after:", such as fuel and rent, have gone up.",options:["costs", "discounts", "savings", "holidays"],correct:"costs"}},
+    {text:"Deflation is a general fall in prices across an economy.",answer:"what",difficulty:"hard",explanation:"What — this defines the opposite of inflation.",gap:{before:"",blank:"Deflation",after:" is a general fall in prices across an economy.",options:["Deflation", "Recession", "Taxation", "Stagnation"],correct:"Deflation"}},
+    {text:"Statisticians measure it by tracking the cost of a fixed basket of everyday goods.",answer:"how",difficulty:"hard",explanation:"How — this describes the method behind the inflation figure.",gap:{before:"Statisticians measure it by tracking the cost of a fixed",blank:"basket",after:" of everyday goods.",options:["basket", "coupon", "shelf", "wallet"],correct:"basket"}},
+  ],
+  "Photosynthesis":[
+    {text:"Photosynthesis is the process plants use to make food with energy from sunlight.",answer:"what",difficulty:"easy",explanation:"What — this is the basic definition.",gap:{before:"Photosynthesis is the process plants use to make food with energy from",blank:"sunlight",after:".",options:["sunlight", "soil", "shade", "wind"],correct:"sunlight"}},
+    {text:"Roots pull up water from the soil and send it to the leaves.",answer:"how",difficulty:"easy",explanation:"How — this is one of the steps that supplies the ingredients.",gap:{before:"Roots pull up",blank:"water",after:" from the soil and send it to the leaves.",options:["water", "sugar", "oxygen", "sunlight"],correct:"water"}},
+    {text:"Animals depend on it because it puts oxygen into the air they breathe.",answer:"why",difficulty:"easy",explanation:"Why — oxygen is a reason animals need plants.",gap:{before:"Animals depend on it because it puts",blank:"oxygen",after:" into the air they breathe.",options:["oxygen", "helium", "smoke", "salt"],correct:"oxygen"}},
+    {text:"Chlorophyll is the green substance in leaves that captures light.",answer:"what",difficulty:"medium",explanation:"What — this defines chlorophyll.",gap:{before:"",blank:"Chlorophyll",after:" is the green substance in leaves that captures light.",options:["Chlorophyll", "Glucose", "Pollen", "Nectar"],correct:"Chlorophyll"}},
+    {text:"Leaves take in carbon dioxide through tiny openings called stomata.",answer:"how",difficulty:"medium",explanation:"How — this is the step that brings in gas from the air.",gap:{before:"Leaves take in",blank:"carbon dioxide",after:" through tiny openings called stomata.",options:["carbon dioxide", "sugar", "helium", "soil"],correct:"carbon dioxide"}},
+    {text:"Most leaves look green because they reflect more green light than red or blue.",answer:"why",difficulty:"medium",explanation:"Why — the reflected light is the reason we see green.",gap:{before:"Most leaves look green because they",blank:"reflect",after:" more green light than red or blue.",options:["reflect", "absorb", "store", "burn"],correct:"reflect"}},
+    {text:"Glucose is the sugar plants make and use as fuel for growth.",answer:"what",difficulty:"hard",explanation:"What — this defines the food a plant makes.",gap:{before:"",blank:"Glucose",after:" is the sugar plants make and use as fuel for growth.",options:["Glucose", "Chlorophyll", "Oxygen", "Nitrogen"],correct:"Glucose"}},
+    {text:"Light energy splits water molecules, releasing oxygen as a by-product.",answer:"how",difficulty:"hard",explanation:"How — this describes the first stage inside the leaf.",gap:{before:"Light energy",blank:"splits",after:" water molecules, releasing oxygen as a by-product.",options:["splits", "freezes", "boils", "filters"],correct:"splits"}},
   ]
 };
 
@@ -575,6 +684,8 @@ function startGame(){
   document.getElementById('streak-break-banner').className='streak-break-banner';
 
   const anchor=getTopicAnchor(topic);
+  document.getElementById('topic-anchor').classList.toggle('has-art',TopicArt.has(topic));
+  if(TopicArt.has(topic))requestAnimationFrame(()=>TopicArt.play());
   document.getElementById('anchor-icon').textContent=anchor.icon;
   document.getElementById('anchor-text').innerHTML=anchor.text;
   document.getElementById('topic-anchor').style.display='flex';
@@ -871,6 +982,227 @@ document.getElementById('api-key-input').addEventListener('change',()=>{
   if(document.getElementById('api-key-input').value.trim())
     document.getElementById('nokey-banner').classList.remove('show');
 });
+</script>
+<script>
+const TopicArt=(()=>{
+/* Pixel art for the topic cards. Every picture is 85 x 34 dots, moves in steps of a tenth of a second,
+   plays for 7.4 seconds and then rests. To add a topic, add a function to SCENES under its exact name. */
+const W=340,H=134,G=114,LOOP=8.4,FINAL=7.4;
+const cl=(v)=>Math.max(0,Math.min(1,v)),seg=(t,a,b)=>cl((t-a)/(b-a));
+const smooth=p=>p*p*(3-2*p),back=p=>p<=0?0:p>=1?1:1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2);
+const FRUIT=[[-30,-54],[-13,-70],[15,-68],[31,-52],[1,-52]];
+const KIDS=[[40,.6],[100,.5],[240,.5],[300,.6]];
+function story(t){
+  const s={plants:[],seeds:[],soil:[]};
+  const d=seg(t,.1,.8);
+  if(t<1.5)s.seeds.push({x:170,y:-10+(G-5+10)*d*d,r:1.5*(1-seg(t,1.1,1.5)),a:0});
+  s.plants.push({x:170,s:1,g:seg(t,1,3.1),f:t<3.8?seg(t,3,3.5):seg(t,6,6.5),i:0});
+  KIDS.forEach(([x,k],i)=>{
+    const a=3.8+i*.12,p=seg(t,a,a+.8),fx=170+FRUIT[i][0],fy=G+FRUIT[i][1];
+    if(p>0&&t<a+1.3)s.seeds.push({x:fx+(x-fx)*p,y:fy+(G-4-fy)*p*p-46*p*(1-p),r:1.1*(1-seg(t,a+.95,a+1.3)),a:(x-fx)/60*p*(1-p)*4});
+    s.plants.push({x,s:k,g:seg(t,a+.85,a+2.2),f:seg(t,6.1+i*.1,6.6+i*.1),i:i+1});
+  });
+  s.fade=seg(t,.0,.15)*(1-seg(t,LOOP-.4,LOOP));
+  return s;
+}
+
+
+/* One letter per colour, used by the sprites below. */
+const INK={k:'#20233f',l:'#b5e04a',g:'#45a843',d:'#1d6e4f',b:'#b36a3a',r:'#7a4028',y:'#ffd93b',o:'#f0902a',w:'#fffbe6',a:'#e5484d',e:'#a92f45',s:'#f2b98a',h:'#5b3226',c:'#3d7be0',m:'#9aa3b5',n:'#5d667d',t:'#1d8a8a',u:'#4aa8e8',p:'#f7a3b5'};
+const SPR={
+seed:['k','kyk','kywyk','kyyok','kkk'],
+fruit:['kyk','ywo','kok'],
+mini:['yw','oy'],
+s1:['kkk.kkk','klk.kgk','kklkgkk','kgk'],
+s2:['kkk...kkk','kllk.kggk'+'','kllkggk','kkgkk','kgk','kgk'],
+s3:['kkkkk','kllggdk','kllggggdk','klggggddk','kkgdddkk'+'k','kkbkk','kbk','kbk'],
+tree:['kkkkk','kklllggkk','klllgggggdk','kllgggggggddk','klggggggggddk','kggklgggggddk','kgggggddddk','kkkddkkkk','kbrk'+'k','kbbrk','kbbrk','kbbbrrk'],
+big:['kkkkkkk','kkllllllgkk','klllllllggggk','kkllllllgggggggkk','klllllgggkkgggggggk','klllllgggkllggggggggk','klllggggklllggggggggddk','kllggggggllggggggggdddk','klgggggggggggkkggggdddk','kgggkkggggggkllgggddddk','kggkllgggggggllgggddddk','kddkgggggggggggggdddddk','kddddggggggggggdddddk','kkdddddgggdddddddkk','kkdddkkdddkkkkk','kkkbbbrkk','kbbbrrk','kbbbrrk','kbbrbrk','kbbbrrk','kbbbrrk','kkbbbrrkk','kbbkbbrkrrk'],
+cloud:['wwww','wwwwwww','wwwwwwwwwwwww'],
+person:['kkk','khhhk','ksssk','kccck','kccck','kkk'],
+coin:['kkk','kwyyk','kyyok','kyook','kkk'],
+box:['kkkkkkkkk','kbbywybbk','kbbyyybbk','krrrrrrrk','kbbbbbbbk','kbbbbbbrk','kkkkkkkkk'],
+check:['....k','...gk','kk.gk'.replace('.','k'),'kgkgk','kkgkk','.kkk.'],
+yes:['......g','.....gg','g...gg.','gg.gg..','.ggg...','..g....'],
+no:['a...a','aa.aa','.aaa.','aa.aa','a...a'],
+apple:['.bd','kkbkk','kwaaaak','kaaaaak','kaaaaek','kaaeek'.replace('aae','ae')+'','kkkkk'],
+lemon:['kkk','kkwyykk','kywyyyyok','kkyyokk','kkk'],
+robot:['a','k','kkkkkkkkkkk','kmmmmmmmmmk','kmkkkmkkkmk','kmkukmkukmk','kmkkkmkkkmk','kmmmmmmmmnk','kmmkkkkkmnk','kkkkkkkkkkk','kkkkk','kkkkkkkkkkkkkkk','kmkmmmmmmmmmknk','kmkmmmmmmmmmknk','kmkmmmmmmmmnknk','kkknnnnnnnnnkkk','kkkkkkkkkkk'],
+fish:['..kkkk...k','.kuuuukkuk','kukuuuuuuk','kuuuuwkkuk','.kkkkk...k'],
+newt:['kkk.......','klgkkkkk..','kkggggggk.','.kgggggkgk','.k.k.k.kkk'],
+bird:['.kkk......','kkaakk....','okaaaakkkk','.kaeeeaak.','..kaaakk..','...k.k....'],
+lizard:['.kkkk.....','kkggdkkk..','kggggggdkk','kkkgkkgkdk','..kk.kk.kk'],
+mouse:['.kk.......','kmmkkkk..k','kkmmmmmkk.','kpmmmmmk..','.kkkkkkk..'],
+beast:['..k.k.k...','kkmmmmmk..','kkmmmmmmk.','kmmnmmnmkk','.k.k.k.k..'],
+crate:['kkkkkkkkkkkkk','kbbbbbbbbbbrk','kbwwwwwwwwwrk','kbwwwwwwwwwrk','kbwwwwwwwwwrk','kbwwwwwwwwwrk','kbwwwwwwwwwrk','kbwwwwwwwwwrk','kbwwwwwwwwwrk','krrrrrrrrrrrk','kkkkkkkkkkkkk'],
+cell:['kkkkk','kwwwwwk','kwwwwwwwk','kwkwwwkwk','kwkwwwkwk','kwwwwwwmk','kwwkkkwmk','kwwwwmk','kkkkk'],
+germ:['k...k...k','.kkkkkkk.','.klllllk.','kklklklgk'+'','.kllllgk.','kklkkkgkk','.klggggk.','.kkkkkkk.','k...k...k'],
+bubble:['.wwwwwww.','wwwwwwwww','wwwwwwwww','wwwwwwwww','wwwwwwwww','.wwwwwww.','.w.......'],
+germlet:['g.g.g','.ggg.','ggggg','.ggg.','g.g.g'],
+pc:['kkkkkkkkkkkkkkk','kmmmmmmmmmmmmmk','kmkkkkkkkkkkkmk','kmkkkkkkkkkkkmk','kmkkkkkkkkkkkmk','kmkkkkkkkkkkkmk','kmkkkkkkkkkkkmk','kmkkkkkkkkkkkmk','kmmmmmmmmmmmmmk','kkkkkkkkkkkkkkk','knk','kkkkkkk'],
+urn:['kkkkkkkkkkkkk','kwwkkkkkkkwwk','kkkkkkkkkkkkk','.kwwwwwwwwwk.','.kwwwwwwwwmk.','.kwwwwwwwwmk.','.kkkkkkkkkkk.'],
+hall:['k','kwk','kkwwwkk','kkwwwwwwwkk','kkwwwwwwwwwwwkk','kwwwwwwwwwwwwwwwk','kkkkkkkkkkkkkkkkkkk','.kwkkwkkwkkwkkwkk'.slice(1)+'k','kwmkwmkwmkwmkwmk','kwmkwmkwmkwmkwmk','kwmkwmkwmkwmkwmk','kwmkwmkwmkwmkwmk','kwmkwmkwmkwmkwmk','kkkkkkkkkkkkkkkkkkk','kwwwwwwwwwwwwwwwwwk','kkkkkkkkkkkkkkkkkkk'],
+bread:['kkkkk','kkbbbbbkk','kbybybybk','kbbbbbbbk','kbbbbbbbk'],
+milk:['.kkk.','kuuuk','kwwwk','kwuwk','kwuwk','kwwmk','kwwmk','kwwmk','kwwmk'],
+basket:['kkkkkkkkkkkkkkkkkkkkkkk','kbrbrbrbrbrbrbrbrbrbrbk','.krbrbrbrbrbrbrbrbrbrk.','.kbrbrbrbrbrbrbrbrbrbk.','..krbrbrbrbrbrbrbrbrk..','..kbrbrbrbrbrbrbrbrbk..','..kkkkkkkkkkkkkkkkkkk..'],
+leafL:['..kkkkkkkk......','.kllkllkggkk....','kllkllkggkggkk..','kkkkkkkkkkkkkkkk','kllkggkggkggkk..','.kgkggkggkkk....','..kkkkkkkk......'],
+leafR:['......kkkkkkkk..','....kkllkllkggk.','..kkllkllkggkggk','kkkkkkkkkkkkkkkk','..kkggkggkggkgdk','....kkkggkggkgk.','......kkkkkkkk..'],
+bloom:['..kkkkk..','.kaakaak.','kaaaaaaak','kaakykaak','kkkyoykkk','kaakykaak','kaaaaaaak','.kaakaak.','..kkkkk..']};
+/* A 3 x 5 dot alphabet, holding only the characters the scenes need. */
+const GLYPH={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001011001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001010010','8':'111101111101111','9':'111101111001111','$':'011110111011110','+':'000010111010000','?':'111001011000010','!':'010010010000010',J:'001001001101111',A:'010101111101101',N:'110101101101101',F:'111100110100100',E:'111100110100111',B:'110101110101110',M:'101111111101101',R:'110101110101101',Y:'101101010010010',U:'101101101101111',S:'011100010001110',L:'100100100100111',' ':'000000000000000'};
+const px=document.createElement('canvas');px.width=85;px.height=34;const c=px.getContext('2d');
+const R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)};
+/* x is the sprite's middle, y the line it stands on; swap recolours letters */
+const put=(n,x,y,swap={})=>{const a=SPR[n],w=Math.max(...a.map(r=>r.length)),L=Math.round(x)-(w>>1),T=Math.round(y)-a.length;a.forEach((r,j)=>{const m=(w-r.length)>>1;for(let i=0;i<r.length;i++)if(r[i]!=='.')R(L+m+i,T+j,1,1,swap[r[i]]||INK[r[i]])})};
+const txt=(s,x,y,f,k=1)=>[...String(s)].forEach((ch,n)=>{const g=GLYPH[ch];for(let i=0;i<15;i++)if(g[i]==='1')R(x+(n*4+i%3)*k,y+Math.floor(i/3)*k,k,k,f)});
+const line=(x0,y0,x1,y1,f,dash=0)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let i=0;i<=n;i++)if(!dash||i%dash<dash/2)R(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,1,1,f)};
+const disc=(X,Y,r,f)=>{for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+r*.6)R(X+x,Y+y,1,1,f)};
+const mix=(x,y,w,h,f)=>{for(let i=0;i<w;i++)for(let j=0;j<h;j++)if((i+j)%2)R(x+i,y+j,1,1,f)};
+const fall=(t,a,from,to)=>from+(to-from)*Math.pow(seg(t,a,a+.5),2);
+
+const SCENES={
+"Compound interest"(t){
+  const s=story(Math.floor(t*10)/10),gy=28,beat=Math.floor(t*2.5);
+  R(0,0,85,34,'#7cc9d8');for(let x=0;x<85;x++)for(let y=20;y<28;y++)if(y>24||(x+y)%2===0&&y>21)R(x,y,1,1,'#a6dcd6');
+  put('cloud',14+Math.floor(t*.6),8);put('cloud',69+Math.floor(t*.4),6);
+  R(0,gy,85,6,'#8d5230');R(0,gy,85,1,'#45a843');R(0,gy+1,85,1,'#1d6e4f');
+  [2,3,9,17,18,24,33,40,41,50,57,58,66,71,79,80].forEach((x,i)=>{R(x,gy+1,1,1,'#45a843');if(i%3===beat%3)R(x,gy-1,1,1,'#45a843')});
+  [[6,4],[15,3],[27,4],[38,3],[49,4],[61,3],[70,4],[81,3]].forEach(([x,y])=>{R(x,gy+y,2,1,'#c98452');R(x+1,gy+y+1,1,1,'#5f331f')});
+  if(s.fade>.5){
+    s.plants.forEach(p=>{if(p.g<=0)return;const x=Math.round(p.x/4)-(p.i?0:1),n=p.g<.16?'s1':p.g<.36?'s2':p.g<.58?'s3':p.g<.82||p.i?'tree':'big';put(n,x,gy+1);
+      if(p.f>.3){if(p.i)[[-3,-6],[1,-8],[4,-5]].forEach(z=>put('mini',x+z[0],gy+z[1]));else FRUIT.forEach(z=>put('fruit',x+Math.round(z[0]/4),gy+Math.round(z[1]/4)+2))}});
+    s.seeds.forEach(q=>{if(q.r>.9)put('seed',q.x/4,q.y/4+2)});
+  }
+},
+"Accrual accounting"(t){
+  R(0,0,85,34,'#2f6f73');mix(0,0,85,34,'#2b676c');
+  R(4,2,77,31,INK.k);R(5,3,75,29,'#fff3d2');
+  const now=t<2.6?0:t<3.5?1:2;
+  ['JAN','FEB','MAR'].forEach((m,i)=>{const x=5+i*25;R(x,3,25,8,i===now?INK.o:'#dccb9d');txt(m,x+7,5,INK.k);if(i)R(x-1,3,1,29,INK.k)});
+  R(5,11,75,1,INK.k);[22,31].forEach(y=>R(5,y,75,1,'#bcd3c4'));
+  if(t>.3)put('box',17,fall(t,.3,0,21));                       /* the work is done in January */
+  if(t>1.3){if(t>5.4&&(t>6.4||Math.floor(t*5)%2))R(7,23,20,8,INK.y);txt('+$5',11,25,INK.d)}  /* so it is written in January */
+  if(t>4)put('coin',67,fall(t,4,0,21));                        /* the cash only turns up in March */
+},
+"The stock market"(t){
+  R(0,0,85,34,'#23345c');for(let y=4;y<24;y+=5)R(0,y,85,1,'#2d4272');for(let x=6;x<85;x+=12)R(x,0,1,24,'#2d4272');
+  const P=[16,14,15,12,10,11,8,10,13,15,14,17,19,17,14,12,13,10,8,9,6,7,5,4],i=Math.min(P.length-1,Math.floor(t*3.3)),up=i>0&&P[i]<P[i-1];
+  for(let k=1;k<=i;k++){const f=P[k]<P[k-1]?'#6ee07a':'#ff6b6b';line(2+(k-1)*3.5,P[k-1],2+k*3.5,P[k],f);line(2+(k-1)*3.5,P[k-1]+1,2+k*3.5,P[k]+1,f)}
+  disc(2+i*3.5,P[i],1,INK.w);
+  R(0,31,85,3,'#162344');
+  [4,11,18,25].forEach((x,n)=>{put('person',x,33-(up&&(n+i)%2?1:0),{c:'#45a843'});if(up)R(x+2,24+(n%2),1,3,INK.s)});
+  [60,67,74,81].forEach((x,n)=>{put('person',x,33-(!up&&(n+i)%2?1:0),{c:'#e5484d'});if(!up)R(x-2,24+(n%2),1,3,INK.s)});
+  R(33,25,19,8,INK.k);txt('$'+(60-P[i]),36,26.5,up?'#6ee07a':'#ff6b6b');
+},
+"Machine learning"(t){
+  R(0,0,85,34,'#f2c14e');for(let x=0;x<85;x+=10)R(x+5*(0),0,1,27,'#e8b440');R(0,27,85,7,'#a8622a');
+  const T0=[0,1.3,2.5,3.6,4.6,5.5,6.2,7.0],OK=[0,0,1,0,1,1,1],n=T0.filter((a,i)=>i<7&&t>=a).length-1,p=cl((t-T0[n])/(T0[n+1]-T0[n]));
+  const seen=OK.filter((_,i)=>t>=T0[i]+(T0[i+1]-T0[i])*.6).length,good=seen>0&&OK[seen-1];
+  put('robot',42,28);R(37,23,Math.round(seen*9/7)+(seen===7?0:0),2,good?INK.l:INK.o);
+  if(good){R(39,19,1,1,INK.l);R(40,20,5,1,INK.l);R(45,19,1,1,INK.l)}else if(seen)R(40,20,5,1,INK.a);
+  R(0,29,85,5,INK.k);R(0,30,85,3,'#5d667d');for(let x=-6;x<85;x+=6)R(x+Math.floor(t*10)%6,30,2,3,'#7d879d');
+  if(p<1)put(n%2?'lemon':'apple',p<.5?-4+(p/.5)*46:p<.65?42:42+((p-.65)/.35)*50,30);
+  for(let i=0;i<7;i++){const x=9+i*11;R(x-4,1,9,8,INK.k);R(x-3,2,7,6,'#fff3d2');if(i<seen)put(OK[i]?'yes':'no',x,OK[i]?8:7.4)}
+},
+"Evolution"(t){
+  R(0,0,85,34,'#cfe3b4');mix(0,0,85,34,'#c8ddab');const X=9+t*10.4,b=INK.r;
+  const H=(x0,x1,y)=>{if(X>x0)R(x0,y,Math.min(X,x1)-x0+1,2,b)},V=(x,a,z)=>{if(X>x)R(x,a,2,z-a+2,b)};
+  H(4,24,17);V(24,9,25);H(24,43,9);H(24,43,25);V(43,4,13);V(43,21,30);H(43,70,4);H(43,70,13);H(43,54,21);H(43,70,30);
+  if(X<27)put('fish',X,20);else{
+    if(X<46){put('newt',X,12);put('newt',X,28)}else{
+      const e=Math.min(X,75);put('bird',e,8,{});put('lizard',e,17);put('mouse',e,33);
+      const dead=X>57;put('beast',Math.min(X,57),24,dead?{m:'#b9bfae',n:'#a3aa98',k:'#7e8676'}:{m:'#d98a3d',n:'#a8622a'});if(dead)put('no',66,24)}}
+},
+"Supply and demand"(t){
+  R(0,0,85,34,'#8fd0b0');mix(0,20,85,8,'#a5dcc0');R(0,28,85,6,'#2f7158');R(0,28,85,1,INK.k);
+  const d=t>5.6?0:14*Math.exp(-t*.27)*Math.cos(t*2.3),x=42-Math.round(d),step=Math.floor(t*5)%2,push=t<5.6;
+  put('crate',x,28);txt('$'+Math.round(5+d/3.5),x-3,20,INK.k);
+  [0,1,2].forEach(i=>{const j=push&&(i+step)%2?1:0;put('person',x-10-i*6,28-j,{c:'#3d7be0'});put('person',x+10+i*6,28-j,{c:'#f0902a'})});
+  txt('BUY',3,3,'#1f4fa8');txt('SELL',67,3,'#a84a10');
+  if(!push)put('yes',42,13,{g:INK.d});
+},
+"The immune system"(t){
+  R(0,0,85,34,'#c93f58');mix(0,3,85,2,'#a92f45');R(0,0,85,3,'#8a2238');R(0,31,85,3,'#8a2238');mix(0,29,85,2,'#a92f45');
+  [[5,9],[30,25],[55,7],[74,20]].forEach(([x,y])=>{const X=(x+t*4)%95-5;disc(X,y,3,'#b2344c');R(X-1,y,3,1,'#962a40')});
+  const one=t<3.4,a=seg(t,1.7,2.3)*(1-seg(t,3.3,3.9)),jig=t>2.3&&t<3.1?Math.floor(t*10)%2:0;
+  if(t<3.1)put('germ',-5+38*seg(t,0,1.3)+jig,21);else if(t<3.4){[[-4,-4],[4,-3],[-3,4],[4,4]].forEach(([x,y])=>R(33+x*(t-2.8)*4,16+y*(t-2.8)*4,2,2,INK.l))}
+  if(t>4.3&&t<5.4)put('germ',-5+24*seg(t,4.3,4.8),21);
+  if(t>=5.4&&t<5.9)[[-4,-4],[4,-3],[-3,4],[4,4]].forEach(([x,y])=>R(19+x*(t-5.1)*4,16+y*(t-5.1)*4,2,2,INK.l));
+  const C=[[56,19],[69,14],[69,28]],D=[[43,18],[35,11],[35,31]];
+  if(t>4.9&&t<5.4)C.forEach(([x,y])=>{const p=seg(t,4.9,5.35),X=x-5+(23-x)*p,Y=y-4+(20-y)*p;R(X,Y,4,1,INK.y);R(X-2,Y-1,2,1,INK.y);R(X-2,Y+1,2,1,INK.y)});
+  C.forEach(([x,y],i)=>put('cell',x+(D[i][0]-x)*a-jig,y+(D[i][1]-y)*a));
+  if(one&&t>1&&t<1.7){R(53,1,7,8,INK.w);txt('?',55,2.4,INK.k)}
+  if(t>4.5&&t<5.1){R(44,3,7,8,INK.y);txt('!',46,4.4,INK.k)}
+  if(t>3.9){put('bubble',58,10);put('germlet',58,8,{g:INK.g})}
+  if(t>6)put('yes',42,19,{g:INK.y});
+},
+"Cryptocurrency"(t){
+  R(0,0,85,34,'#1f4a5e');mix(0,0,85,34,'#1c4458');
+  const N=[[42,24],[11,14],[73,14],[11,32],[73,32]],mid=([x,y])=>[x,y-7],m0=mid(N[0]);
+  N.slice(1).forEach(n=>{const m=mid(n);line(...m0,...m,'#5fa7b8',4)});
+  const pulse=(a,f)=>{const p=seg(t,a,a+.6);if(p>0&&p<1)N.slice(1).forEach(n=>{const m=mid(n);R(m0[0]+(m[0]-m0[0])*p-1,m0[1]+(m[1]-m0[1])*p-1,3,3,f)})};
+  pulse(.7,INK.y);pulse(2,INK.l);if(t>4.9)pulse(4.9,INK.w);
+  const bad=t>3.4&&t<5.5;
+  N.forEach(([x,y],i)=>{put('pc',x,y);const L=x-4,T=y-9,d=i?.6:0;
+    R(L,T,9,1,'#5d667d');if(t>.5+d)R(L,T+2,8,1,INK.y);if(t>1.8+d)R(L,T+4,6,1,bad&&i===4?INK.a:INK.l)});
+  if(t>3.9&&t<5.5&&Math.floor(t*5)%3)put('no',60,30,{a:'#ff6b6b'});
+  if(t>5.9)N.forEach(([x,y],i)=>put('yes',i?(x<42?24:60):42,i?y-3:10,{g:INK.l}));
+},
+"Climate change"(t){
+  R(0,0,85,34,'#141a33');[[20,4],[31,29],[63,3],[70,30],[24,14],[66,20],[16,31]].forEach(([x,y],i)=>R(x,y,1,1,(Math.floor(t*2)+i)%4?'#aab4e0':'#5a648f'));
+  disc(0,17,9,INK.o);disc(0,17,7,INK.y);
+  const n=1+Math.floor(seg(t,.8,6)*5),X=45,Y=17;
+  for(let y=-16;y<=16;y++)for(let x=-17;x<=17;x++){const r=Math.hypot(x,y);if(r>9.8&&r<=10.4+n&&((x+y)%2||r<9.4+n*.55))R(X+x,Y+y,1,1,r<9.4+n*.55?'#a9b0c4':'#7c84a0')}
+  disc(X,Y,8,'#2f7fd1');[[-5,-3,5,4],[-3,1,3,4],[2,-5,4,3],[3,0,4,5],[1,-2,2,2]].forEach(([x,y,w,h])=>R(X+x,Y+y,w,h,t>4.5?'#a8a03c':INK.g));
+  const ice=4-Math.floor(seg(t,1,6)*3);R(X-ice,Y-8,ice*2+1,1,INK.w);if(ice>2)R(X-ice,Y-7,ice*2+1,1,INK.w);
+  for(let i=0;i<3;i++){const p=(t*.9+i/3)%1;R(11+p*(23-n),12+i*5,3,1,INK.y)}
+  [[.77,-.64],[.98,.17],[.64,.77]].forEach(([u,v],i)=>{const p=(t*.7+i*.33)%1,lim=9+n,r=n<3?9+p*17:9+(lim-7)*(1-Math.abs(2*p-1));R(X+u*r-1,Y+v*r-1,2,2,'#ff6b4a')});
+  R(74,3,7,24,INK.k);R(75,4,5,22,INK.w);disc(77,27,4,INK.k);disc(77,27,3,INK.a);const h=5+Math.round(seg(t,.5,6.5)*13);R(76,25-h,3,h,INK.a);[7,11,15,19].forEach(y=>R(79,y,1,1,INK.k));
+},
+"Democracy"(t){
+  R(0,0,85,34,'#f7a072');mix(0,17,85,5,'#fbbd8f');R(0,22,85,6,'#fbbd8f');R(0,28,85,6,'#9c4a36');R(0,28,85,1,INK.k);
+  const V=[1,0,1,1,0,1,0],K=['#1d8a8a','#ffd93b'],col=v=>v?K[0]:K[1];let a=0,b=0;
+  put('hall',70,28);R(70,1,1,12,INK.k);
+  const f=seg(t,5.9,6.5);if(t>5.9){R(71,9-Math.round(f*8),7,5,INK.k);R(71,10-Math.round(f*8),6,3,K[0])}
+  put('urn',50,28);
+  V.forEach((v,i)=>{const s=.4+i*.7,p=seg(t,s,s+.6),x=3+i*6,row=i%2;put('person',x+1,28+(row?3:0)-(p>0&&p<1?1:0),{c:col(v),h:['#5b3226','#20233f','#b36a3a'][i%3],s:['#f2b98a','#9c5f3c','#d99a6c'][(i*2)%3]});
+    if(p<1&&p>=0){const X=x+2+(48-x)*p,Y=20+(row?2:0)-34*p*(1-p)+p*(row?-2:0);R(X-1,Y-2,4,4,INK.k);R(X,Y-1,2,2,col(v))}
+    if(p>=1)v?a++:b++});
+  for(let i=0;i<a;i++){R(43,16-i*4,6,5,INK.k);R(44,17-i*4,4,3,K[0])}for(let i=0;i<b;i++){R(51,16-i*4,6,5,INK.k);R(52,17-i*4,4,3,K[1])}
+},
+"Inflation"(t){
+  R(0,0,85,34,'#f28ca0');mix(0,20,85,8,'#f5a3b2');R(0,28,85,6,'#7a4028');R(0,28,85,1,INK.k);R(0,29,85,1,'#9c5a33');
+  const y=Math.min(3,Math.floor(t/1.7)),hop=t%1.7<.2&&y>0&&t<5.4?1:0;
+  txt('YEAR '+(y+1),3,3,INK.k);
+  put('milk',14,24);put('bread',23,24);put('apple',32,25);put('basket',23,31);
+  R(45,2-hop,34,13,INK.k);R(46,3-hop,32,11,INK.w);R(48,8-hop,2,2,INK.k);txt('$'+(10+y),54,3.6-hop,y?INK.a:INK.d,2);
+  const coin=(x,n,hot)=>{for(let i=0;i<n;i++){R(x,28-i*2-2,9,3,INK.k);R(x+1,28-i*2-1,7,1,hot?'#ff8a3d':INK.y);R(x+2,28-i*2-1,2,1,INK.w)}};
+  coin(46,5);coin(57,5);coin(68,y,1);
+},
+"Photosynthesis"(t){
+  R(0,0,85,34,'#ffe08a');mix(0,16,85,10,'#ffe9ab');R(0,27,85,7,'#6b3f2a');R(0,27,85,1,INK.k);[[9,30],[22,32],[35,30],[60,31],[72,29],[80,32]].forEach(([x,y])=>R(x,y,2,1,'#8d5a3a'));
+  const g=seg(t,1.4,5.6),h=11+Math.round(g*12),X=47,top=27-h,ly=20-Math.round(g*3),hit=t>.8&&t<6&&Math.floor(t*5)%3===0;
+  disc(8,7,6,INK.o);disc(8,7,5,INK.y);[[17,7],[15,14],[8,16]].forEach(([x,y],i)=>R(x-1,y-1,2,2,(Math.floor(t*4)+i)%2?INK.o:'#ffc35a'));
+  if(t<6.2)for(let i=0;i<4;i++){const p=(t*.75+i/4)%1;R(15+p*18,9+p*(ly-10),2,2,INK.o)}
+  R(X-1,top,4,h+1,INK.k);R(X,top,2,h+1,INK.g);
+  put('leafL',X-8,ly+4,hit?{g:'#e8f58a',l:'#fffbe6'}:{});if(g>.35)put('leafR',X+10,ly-1);
+  [[-4,31],[2,32],[6,30]].forEach(([x,y])=>line(X+x/2,28,X+x,y,'#e8d3a0'));
+  if(t>.6&&t<6.2){for(let i=0;i<2;i++){const p=(t*.6+i/2)%1;R(X,33-p*(33-ly),1,2,INK.u)}for(let i=0;i<2;i++){const p=(t*.8+i/2)%1;R(X+1,ly-p*(ly-top),1,2,INK.w)}}
+  if(t>5.7)put('bloom',X+1,top+4);else{R(X-1,top-2,4,3,INK.k);R(X,top-1,2,2,INK.l)}
+}};
+function render(topic,ctx,w,h,t){SCENES[topic](Math.floor(Math.min(t,FINAL)*10+.001)/10);ctx.imageSmoothingEnabled=false;ctx.drawImage(px,0,0,w,h)}
+
+const v=document.getElementById('art-canvas'),ctx=v.getContext('2d');let run=0;
+const has=name=>Object.hasOwn(SCENES,name);
+/* plays once, then rests on the last picture; tapping the picture replays it */
+function play(){
+  const id=++run,name=topic,start=performance.now();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return render(name,ctx,85,34,FINAL);
+  (function step(){if(id!==run)return;const t=Math.max(0,(performance.now()-start)/1000);render(name,ctx,85,34,t);if(t<FINAL&&v.clientWidth)requestAnimationFrame(step)})();
+}
+document.getElementById('anchor-art').addEventListener('click',play);
+return{has,play};
+})();
 </script>
 </body>
 </html>

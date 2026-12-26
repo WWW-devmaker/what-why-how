@@ -10,7 +10,7 @@ Browser learning game. A statement about a topic is classified as WHAT (a defini
 - A round is 8 cards. Each card runs fill-the-blank, then a confidence tap (Confident / Not sure), then classify.
 - A miss on classify is requeued 2-3 cards later as a "Review" card. A streak of 2+ that breaks shows a short note.
 - Results screen: score ring plus a What/Why/How mastery triangle (classify accuracy only).
-- Questions come from `fetchQ()`, which calls the Anthropic Messages API from the browser with the key typed into `#api-key-input`. On any failure it falls back silently to built-in sets: full sets for "Accrual accounting" and "Compound interest", generic filler for every other topic. Nothing is saved; the key is not persisted.
+- Questions come from `fetchQ()`, which calls the Anthropic Messages API from the browser with the key typed into `#api-key-input`. On any failure it falls back silently to built-in sets: full sets for the 12 topics on the home screen, generic filler only for topics the player types in. Nothing is saved; the key is not persisted.
 
 ## Rules
 - Phone first. It must work at 390 px wide. Check at that width before calling a change done.
