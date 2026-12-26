@@ -1,12 +1,13 @@
 # What · Why · How
 
-A learning game. Read a statement about a topic, fill the blank, rate your confidence, then decide whether it is a **What** (definition), a **Why** (purpose, and when it breaks) or a **How** (mechanism, with conventions stated). Single-file HTML, no build step.
+A learning game. Read a statement about a topic, fill the blank, then decide whether it is a **What** (definition), a **Why** (purpose, and when it breaks) or a **How** (mechanism, with conventions stated). Single-file HTML, no build step.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `index.html` | **Jun 11 build**, the baseline. Single-column layout with a viewport tag. Fill the blank, confidence tap, classify, spaced repeats of misses, mastery triangle. |
+| `index.html` | **The main game**, grown from the Jun 11 build. Topic introduction, 12 built-in topics, animated pictures in two art styles, fill the blank, classify, spaced repeats of misses, mastery triangle. |
+| `builds/topic-animations-dec-26.html` | The main game as it was live on Dec 26, kept as an earlier build. Still has the API key box. |
 | `builds/xai-finance.html` | xAI finance-prep build (Aug 19): 7-day plan, Critique mode, error log. **No phone layout yet.** |
 | `CLAUDE.md` | Project notes that Claude Code reads at the start of every session. Includes the known issues. |
 | `.gitignore`, `.nojekyll` | Keeps keys out of git; tells GitHub Pages to serve the files as they are. |
@@ -42,4 +43,4 @@ Or tell Claude Code: "Restore index.html to the Jun 11 build."
 
 ## First tasks
 
-See **Known issues** in `CLAUDE.md`. The first one matters: AI-generated questions are currently broken.
+See **Known issues** in `CLAUDE.md`.
